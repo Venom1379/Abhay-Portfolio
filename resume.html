@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abhay Patel - Resume | Full Stack Web Developer</title>
+  <title>Abhay Patel - Resume | Web Developer</title>
 
   <!-- Immediate Theme Initialization -->
   <script>
@@ -17,7 +17,7 @@
     })();
   </script>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,13 +41,10 @@
       --primary: #111827;       /* Deep slate/black */
       --secondary: #2563eb;     /* Professional accent blue */
       --text-main: #1f2937;     /* High contrast body text */
-      --text-muted: #4b5563;    /* Muted secondary text */
+      --text-muted: #374151;    /* Refined body text */
       --text-light: #6b7280;    /* Meta dates & subtext */
       --border-color: #111827;  /* Clean solid borders */
       --border-subtle: #e5e7eb; /* Subtle dividers */
-      --tag-bg: #f3f4f6;        /* Skill tag background */
-      --tag-border: #d1d5db;    /* Skill tag border */
-      --tag-text: #111827;      /* Skill tag text */
       --bg-screen: #0b0f19;     /* Modern dark ambient screen background */
       --paper-bg: #ffffff;      /* Pure white resume paper */
       --action-bar-bg: rgba(17, 24, 39, 0.92);
@@ -72,13 +69,13 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-screen);
       color: var(--text-main);
-      line-height: 1.42;
-      font-size: 13px;
+      line-height: 1.36;
+      font-size: 11.8px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 12px 60px;
+      padding: 18px 12px 45px;
       transition: background-color 0.3s ease;
     }
 
@@ -87,7 +84,7 @@
        ========================================================= */
     .action-bar {
       position: sticky;
-      top: 16px;
+      top: 14px;
       z-index: 1000;
       display: flex;
       flex-wrap: wrap;
@@ -97,11 +94,11 @@
       background: var(--action-bar-bg);
       backdrop-filter: blur(12px);
       border: 1px solid var(--action-bar-border);
-      padding: 12px 20px;
+      padding: 10px 18px;
       border-radius: 12px;
       width: 100%;
       max-width: 820px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       transition: all 0.3s ease;
     }
@@ -111,7 +108,7 @@
       align-items: center;
       gap: 12px;
       color: var(--action-text);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
     }
 
@@ -124,7 +121,7 @@
       border: 1px solid rgba(16, 185, 129, 0.3);
       padding: 4px 10px;
       border-radius: 20px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
     }
 
@@ -142,10 +139,9 @@
       gap: 10px;
     }
 
-    /* Theme Switcher in Resume Bar */
     .theme-toggle-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       background: var(--btn-secondary-bg);
       border: 1px solid var(--btn-secondary-border);
@@ -154,7 +150,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13.5px;
       transition: all 0.2s ease;
     }
 
@@ -171,10 +167,10 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
+      gap: 7px;
+      padding: 7px 15px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -213,42 +209,42 @@
       background: var(--paper-bg);
       border-radius: 4px;
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-      padding: 40px 42px 36px;
+      padding: 32px 36px 26px;
       color: var(--text-main);
       position: relative;
     }
 
     /* HEADER */
     .header {
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 2px solid var(--border-color);
     }
 
     .header-name {
-      font-size: 29px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       line-height: 1.1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .header-title {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--secondary);
       letter-spacing: 0.2px;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .header-contact {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      font-size: 11.5px;
+      gap: 14px;
+      font-size: 10.8px;
       color: var(--text-muted);
     }
 
@@ -268,40 +264,40 @@
     }
 
     .header-contact i {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--primary);
     }
 
     /* 2-COLUMN GRID SYSTEM */
     .resume-grid {
       display: grid;
-      grid-template-columns: 59% 38%;
+      grid-template-columns: 58% 39%;
       column-gap: 3%;
-      row-gap: 20px;
+      row-gap: 12px;
     }
 
     .column-left {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 11px;
     }
 
     .column-right {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 11px;
     }
 
     /* SECTION HEADERS (Matches Zoe Thompson Enhancv style) */
     .section-title {
-      font-size: 13px;
+      font-size: 11.8px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--primary);
-      padding-bottom: 4px;
+      padding-bottom: 3px;
       border-bottom: 1.5px solid var(--border-color);
-      margin-bottom: 10px;
+      margin-bottom: 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -309,44 +305,48 @@
 
     /* SUMMARY TEXT */
     .summary-text {
-      font-size: 11.8px;
+      font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.42;
       text-align: justify;
     }
 
     /* EXPERIENCE BLOCK */
     .experience-item {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .experience-item:last-child {
+      margin-bottom: 0;
     }
 
     .item-header {
       display: flex;
       flex-direction: column;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     .item-role {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary);
       line-height: 1.25;
     }
 
     .item-company {
-      font-size: 12px;
+      font-size: 11.2px;
       font-weight: 600;
       color: var(--secondary);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .item-meta {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 11px;
+      gap: 12px;
+      font-size: 10.2px;
       color: var(--text-light);
-      margin-top: 3px;
+      margin-top: 1px;
       font-weight: 500;
     }
 
@@ -359,27 +359,27 @@
     .bullet-list {
       list-style: none;
       padding-left: 0;
-      margin-top: 6px;
+      margin-top: 3px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
     }
 
     .bullet-list li {
       position: relative;
-      padding-left: 14px;
-      font-size: 11.5px;
+      padding-left: 12px;
+      font-size: 10.6px;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.36;
     }
 
     .bullet-list li::before {
       content: "•";
       position: absolute;
-      left: 2px;
+      left: 1px;
       top: -1px;
       color: var(--primary);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
     }
 
@@ -390,17 +390,21 @@
 
     /* EDUCATION BLOCK */
     .edu-item {
-      margin-bottom: 9px;
+      margin-bottom: 6px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
     }
 
     .edu-degree {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--primary);
     }
 
     .edu-school {
-      font-size: 11.5px;
+      font-size: 10.8px;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -408,102 +412,122 @@
     .edu-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 10.8px;
+      gap: 10px;
+      font-size: 10px;
       color: var(--text-light);
-      margin: 2px 0 4px;
+      margin: 1px 0 2px;
       font-weight: 500;
     }
 
     .edu-desc {
-      font-size: 11px;
+      font-size: 10.2px;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.32;
     }
 
     /* TRAINING / COURSES GRID */
     .training-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 5px;
     }
 
     .training-card {
       background: #f9fafb;
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
-      padding: 6px 9px;
+      padding: 4px 7px;
     }
 
     .training-title {
-      font-size: 11px;
+      font-size: 10.2px;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .training-sub {
-      font-size: 10px;
+      font-size: 9.2px;
       color: var(--text-light);
-      margin-top: 2px;
-    }
-
-    /* RIGHT COLUMN: KEY ACHIEVEMENTS */
-    .achievement-item {
-      margin-bottom: 9px;
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .achievement-icon {
       margin-top: 1px;
-      color: var(--primary);
-      font-size: 11px;
-      flex-shrink: 0;
     }
 
-    .achievement-content {
+    /* TECHNICAL HIGHLIGHTS */
+    .highlights-grid {
       display: flex;
       flex-direction: column;
+      gap: 5px;
     }
 
-    .achievement-title {
-      font-size: 11.8px;
+    .highlight-card {
+      background: #f9fafb;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 5px 8px;
+    }
+
+    .highlight-title {
+      font-size: 10.4px;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    .achievement-desc {
-      font-size: 11px;
+    .highlight-sub {
+      font-size: 9.6px;
       color: var(--text-muted);
-      line-height: 1.38;
-      margin-top: 2px;
+      margin-top: 1px;
+      line-height: 1.32;
+    }
+
+    .header-portfolio-link {
+      color: var(--secondary) !important;
+      font-weight: 600 !important;
+    }
+
+    .header-portfolio-link:hover {
+      text-decoration: underline !important;
     }
 
     /* RIGHT COLUMN: SKILLS (Exact Zoe Thompson Enhancv Box Grid Style) */
+    .skills-category-group {
+      margin-bottom: 6px;
+    }
+
+    .skills-category-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-category-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
     .skills-grid-proper {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px 7px;
+      gap: 4px 6px;
     }
 
     .skill-box {
-      font-size: 10.5px;
+      font-size: 10.2px;
       font-weight: 700;
       color: #111827;
       background: #ffffff;
       border: 1px solid #111827;
-      padding: 4px 7px;
+      padding: 3.5px 6.5px;
       border-radius: 3px;
       line-height: 1.2;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 25px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      min-height: 24px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       transition: all 0.15s ease;
     }
 
@@ -522,34 +546,76 @@
       grid-column: span 2;
     }
 
-    /* RIGHT COLUMN: INTERESTS */
-    .interest-item {
-      margin-bottom: 8px;
+    /* RIGHT COLUMN: KEY ACHIEVEMENTS */
+    .achievement-item {
+      margin-bottom: 6px;
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
     }
 
-    .interest-title {
-      font-size: 11.5px;
+    .achievement-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .achievement-icon {
+      margin-top: 2px;
+      color: var(--primary);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .achievement-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .achievement-title {
+      font-size: 10.8px;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    .interest-desc {
-      font-size: 10.8px;
+    .achievement-desc {
+      font-size: 10.2px;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.32;
+      margin-top: 1px;
+    }
+
+    /* RIGHT COLUMN: CORE COMPETENCIES (Replaces Interests) */
+    .competency-item {
+      margin-bottom: 5px;
+    }
+
+    .competency-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .competency-title {
+      font-size: 10.6px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .competency-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.28;
       margin-top: 1px;
     }
 
     /* FOOTER (Subtle Enhancv Watermark Bar) */
     .resume-footer {
-      margin-top: 14px;
-      padding-top: 8px;
+      margin-top: 10px;
+      padding-top: 6px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9.5px;
+      font-size: 8.8px;
       color: var(--text-light);
     }
 
@@ -560,12 +626,12 @@
     }
 
     /* =========================================================
-       PRINT OPTIMIZATIONS (STRICT A4 EXACT FIT)
+       PRINT OPTIMIZATIONS (STRICT A4 EXACT SINGLE-PAGE FIT)
        ========================================================= */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 8mm 10mm; /* Clean uniform margin */
+        margin: 6mm 8mm; /* Clean uniform printable margin */
       }
 
       *, *::before, *::after {
@@ -594,31 +660,31 @@
         width: 100% !important;
       }
 
-      /* Prevent any awkward page breaks */
       .header,
       .experience-item,
       .edu-item,
       .achievement-item,
       .section-title,
-      .training-card {
+      .highlight-card,
+      .competency-item {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
 
       .header-name {
-        font-size: 26px !important;
+        font-size: 24px !important;
       }
 
       .resume-footer {
-        margin-top: 10px !important;
-        padding-top: 6px !important;
+        margin-top: 6px !important;
+        padding-top: 4px !important;
       }
     }
 
     /* Responsive preview for small screens */
     @media screen and (max-width: 768px) {
       body {
-        padding: 12px 8px 40px;
+        padding: 12px 8px 35px;
       }
       .action-bar {
         position: static;
@@ -633,11 +699,11 @@
         justify-content: center;
       }
       .resume-wrapper {
-        padding: 24px 18px;
+        padding: 22px 16px;
       }
       .resume-grid {
         grid-template-columns: 1fr;
-        row-gap: 20px;
+        row-gap: 14px;
       }
       .training-grid {
         grid-template-columns: 1fr;
@@ -653,7 +719,7 @@
   <header class="action-bar no-print">
     <div class="action-left">
       <span class="badge-status"><i class="fa-solid fa-circle"></i> A4 PDF Ready</span>
-      <span>Abhay Patel - Resume</span>
+      <span>Abhay Patel - Resume (2.5+ Years Exp)</span>
     </div>
     <div class="action-right">
       <button class="theme-toggle-btn" id="resumeThemeToggle" aria-label="Toggle Theme" title="Toggle Screen Background (Dark / Light)">
@@ -679,16 +745,19 @@
 
     <!-- HEADER SECTION -->
     <header class="header">
-      <h1 class="header-name">ABHAY PATEL</h1>
+      <h1 class="header-name">
+        <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" style="text-decoration: none; color: inherit;" title="Open Online Portfolio">ABHAY PATEL</a>
+      </h1>
       <div class="header-title">
-        Full Stack Web Developer | PHP &amp; Laravel | Node.js | n8n Automation | Shopify
+        Web Developer
       </div>
       <div class="header-contact">
         <span><i class="fa-solid fa-phone"></i> +91 9106559022</span>
         <a href="mailto:abhaypatel07578@gmail.com"><i class="fa-solid fa-envelope"></i> abhaypatel07578@gmail.com</a>
         <span><i class="fa-solid fa-location-dot"></i> Surat, Gujarat, India</span>
-        <a href="https://www.abhayportfolio.site" target="_blank"><i class="fa-solid fa-globe"></i> www.abhayportfolio.site</a>
-        <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i> github.com/abhaypatel</a>
+        <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="header-portfolio-link" title="Visit Live Portfolio">
+          <i class="fa-solid fa-globe"></i> <strong>Portfolio:</strong> abhay-portfolio-bay-seven.vercel.app
+        </a>
       </div>
     </header>
 
@@ -696,8 +765,7 @@
     <div class="resume-grid">
 
       <!-- =====================================================
-           LEFT COLUMN: Summary, Experience, Education, Training
-           (NO PROJECTS SECTION AS REQUESTED)
+           LEFT COLUMN: Summary, Experience, Education, Technical Highlights
            ===================================================== -->
       <section class="column-left">
 
@@ -705,7 +773,7 @@
         <article class="resume-section">
           <h2 class="section-title">SUMMARY</h2>
           <p class="summary-text">
-            Results-driven Web Developer with 4+ years of hands-on expertise building scalable, high-performance web applications and automated digital workflows. Highly proficient in backend architecture with PHP (OOP), Laravel, CodeIgniter, and Node.js, combined with modern frontend technologies and database optimization. Expert at engineering custom e-commerce storefronts on <strong>Shopify</strong> and architecting end-to-end webhook/API automations via <strong>n8n</strong> to streamline business operations and elevate client growth.
+            Results-driven Web Developer with <strong>2.5+ years</strong> of hands-on experience building scalable web applications, robust REST APIs, and automated digital workflows. Highly proficient in backend architecture with <strong>Laravel</strong>, <strong>Node.js</strong>, and <strong>CodeIgniter</strong>, modern frontends with <strong>React</strong> &amp; <strong>Next.js</strong>, custom e-commerce on <strong>Shopify</strong>, and event automations via <strong>n8n</strong>. Proven track record optimizing MySQL &amp; MongoDB architectures and managing deployments across Nginx, Apache, and cPanel/hPanel.
           </p>
         </article>
 
@@ -713,34 +781,56 @@
         <article class="resume-section">
           <h2 class="section-title">EXPERIENCE</h2>
 
+          <!-- Role 1: Codelink Infotech (2025 - Present) -->
           <div class="experience-item">
             <div class="item-header">
               <div class="item-role">Web Developer</div>
-              <div class="item-company">Softnoesis Private Limited</div>
+              <div class="item-company">Codelink Infotech</div>
               <div class="item-meta">
-                <span><i class="fa-regular fa-calendar"></i> 01/2024 - Present</span>
+                <span><i class="fa-regular fa-calendar"></i> 2025 - Present</span>
                 <span><i class="fa-solid fa-location-dot"></i> Surat, Gujarat</span>
               </div>
             </div>
 
             <ul class="bullet-list">
               <li>
-                <strong>Architected &amp; Deployed Scalable Web Platforms:</strong> Engineered full-stack web solutions utilizing Laravel, PHP, Node.js, and MySQL, modernizing legacy systems to achieve a <strong>35% decrease</strong> in server response latency.
+                Architect and deploy scalable web apps and REST APIs utilizing <strong>Laravel</strong>, <strong>Node.js</strong>, and <strong>Next.js</strong>.
               </li>
               <li>
-                <strong>API Architecture &amp; Third-Party Integrations:</strong> Built secure RESTful APIs, OAuth 2.0 flows, and webhook endpoints connecting collaboration systems like Slack, Jira, and Monday.com for automated tracking.
+                Engineered automated workflows with <strong>n8n</strong> and integrated <strong>AI APIs</strong> for intelligent data processing.
               </li>
               <li>
-                <strong>Workflow Automation via n8n:</strong> Designed multi-step automated data pipelines and event triggers using <strong>n8n</strong>, eliminating 25+ hours of manual data synchronization monthly.
+                Developed bespoke <strong>Shopify</strong> and <strong>WordPress</strong> storefronts with custom Liquid/PHP and secure <strong>Payment Gateways</strong>.
               </li>
               <li>
-                <strong>Shopify E-Commerce Customization:</strong> Developed custom Shopify storefront features, Liquid template extensions, and dynamic checkout experiences improving client store conversions.
+                Optimized database operations in <strong>MySQL</strong> &amp; <strong>MongoDB</strong>, managing deployments on <strong>Nginx</strong>, <strong>Apache</strong>, and <strong>cPanel/hPanel</strong>.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Role 2: Softnoesis Private Limited (2024 - 2025) -->
+          <div class="experience-item">
+            <div class="item-header">
+              <div class="item-role">Web Developer</div>
+              <div class="item-company">Softnoesis Private Limited</div>
+              <div class="item-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2024 - 2025</span>
+                <span><i class="fa-solid fa-location-dot"></i> Surat, Gujarat</span>
+              </div>
+            </div>
+
+            <ul class="bullet-list">
+              <li>
+                Modernized enterprise platforms to <strong>CodeIgniter 4</strong> and <strong>Laravel</strong>, streamlining database queries and accelerating application load speed.
               </li>
               <li>
-                <strong>Database &amp; Performance Engineering:</strong> Designed normalized MySQL schemas, high-efficiency stored procedures, and background queue workers in Laravel for automated email/SMS processing.
+                Built secure RESTful APIs with OAuth 2.0 and webhook synchronization for Slack, Jira, and Monday.com.
               </li>
               <li>
-                <strong>Agile Collaboration &amp; Code Quality:</strong> Spearheaded Git version control practices (GitLab/GitHub), executed comprehensive API testing with Postman, and fostered team collaboration.
+                Implemented asynchronous Laravel queue workers and background jobs for real-time transactional alerts.
+              </li>
+              <li>
+                Designed high-concurrency MySQL stored procedures, complex query tuning, and automated analytical reports.
               </li>
             </ul>
           </div>
@@ -758,7 +848,7 @@
               <span><i class="fa-solid fa-location-dot"></i> Gujarat, India</span>
             </div>
             <p class="edu-desc">
-              Advanced specialization in software architecture, PHP frameworks, Laravel, database design, and scalable application development.
+              Advanced specialization in software architecture, modern web frameworks, database engineering, and scalable systems.
             </p>
           </div>
 
@@ -770,30 +860,26 @@
               <span><i class="fa-solid fa-location-dot"></i> Surat, Gujarat</span>
             </div>
             <p class="edu-desc">
-              Strong core in computer science fundamentals, Object-Oriented PHP, data structures, relational databases, and modern web development.
+              Core foundation in Object-Oriented PHP, data structures, relational databases, algorithms, and web programming.
             </p>
           </div>
         </article>
 
-        <!-- TRAINING & COURSES -->
+        <!-- TECHNICAL HIGHLIGHTS -->
         <article class="resume-section">
-          <h2 class="section-title">TRAINING / COURSES</h2>
-          <div class="training-grid">
-            <div class="training-card">
-              <div class="training-title">Full Stack Web Development</div>
-              <div class="training-sub">Laravel, Node.js &amp; REST APIs</div>
+          <h2 class="section-title">TECHNICAL HIGHLIGHTS</h2>
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <div class="highlight-title">Bug Telemetry Platform (Shakebug)</div>
+              <div class="highlight-sub">SDK error telemetry, Chrome Extension capture, and bidirectional Jira/Slack webhook integrations.</div>
             </div>
-            <div class="training-card">
-              <div class="training-title">Workflow Automation (n8n)</div>
-              <div class="training-sub">Webhooks, Pipelines &amp; Integrations</div>
+            <div class="highlight-card">
+              <div class="highlight-title">Shopify Store Architecture</div>
+              <div class="highlight-sub">Custom Liquid themes, dynamic product filtering, cart drawer UX &amp; payment gateway integrations.</div>
             </div>
-            <div class="training-card">
-              <div class="training-title">Shopify Store Architecture</div>
-              <div class="training-sub">Liquid Templates &amp; E-Commerce APIs</div>
-            </div>
-            <div class="training-card">
-              <div class="training-title">Database Optimization</div>
-              <div class="training-sub">MySQL Stored Procedures &amp; Queues</div>
+            <div class="highlight-card">
+              <div class="highlight-title">Event-Driven Automation (n8n &amp; AI)</div>
+              <div class="highlight-sub">Multi-app pipelines connecting CRM, databases, LLM APIs &amp; automated notification webhooks.</div>
             </div>
           </div>
         </article>
@@ -801,10 +887,58 @@
       </section>
 
       <!-- =====================================================
-           RIGHT COLUMN: Key Achievements, Skills, Interests
-           (LANGUAGES REMOVED AS REQUESTED)
+           RIGHT COLUMN: Skills, Key Achievements, Core Competencies
            ===================================================== -->
       <section class="column-right">
+
+        <!-- SKILLS (Zoe Thompson Clean Box Grid Layout - Uniform Style) -->
+        <article class="resume-section">
+          <h2 class="section-title">SKILLS</h2>
+
+          <!-- Backend & Frameworks -->
+          <div class="skills-category-group">
+            <div class="skills-category-title">Backend &amp; Frameworks</div>
+            <div class="skills-grid-proper">
+              <div class="skill-box">Laravel</div>
+              <div class="skill-box">Node.js</div>
+              <div class="skill-box">CodeIgniter</div>
+              <div class="skill-box">PHP (OOP)</div>
+            </div>
+          </div>
+
+          <!-- Frontend & CMS -->
+          <div class="skills-category-group">
+            <div class="skills-category-title">Frontend &amp; CMS</div>
+            <div class="skills-grid-proper">
+              <div class="skill-box">React.js</div>
+              <div class="skill-box">Next.js</div>
+              <div class="skill-box">Shopify</div>
+              <div class="skill-box">WordPress</div>
+            </div>
+          </div>
+
+          <!-- Automation, AI & APIs -->
+          <div class="skills-category-group">
+            <div class="skills-category-title">Automation, AI &amp; APIs</div>
+            <div class="skills-grid-proper">
+              <div class="skill-box">n8n</div>
+              <div class="skill-box">AI Integration</div>
+              <div class="skill-box">Payment Gateway</div>
+              <div class="skill-box">RESTful APIs</div>
+            </div>
+          </div>
+
+          <!-- Databases & Server -->
+          <div class="skills-category-group">
+            <div class="skills-category-title">Databases &amp; Server Hosting</div>
+            <div class="skills-grid-proper">
+              <div class="skill-box">MySQL</div>
+              <div class="skill-box">MongoDB</div>
+              <div class="skill-box">Nginx / Apache</div>
+              <div class="skill-box">cPanel / hPanel</div>
+            </div>
+          </div>
+        </article>
 
         <!-- KEY ACHIEVEMENTS -->
         <article class="resume-section">
@@ -813,81 +947,53 @@
           <div class="achievement-item">
             <i class="fa-solid fa-circle-check achievement-icon"></i>
             <div class="achievement-content">
-              <span class="achievement-title">Framework Migration &amp; Optimization</span>
-              <p class="achievement-desc">Successfully migrated enterprise legacy systems to modern CodeIgniter 4/Laravel, accelerating execution speed by 40%+.</p>
+              <span class="achievement-title">Scalable RESTful API Architecture</span>
+              <p class="achievement-desc">Engineered secure RESTful endpoints with OAuth 2.0 and automated webhooks, enabling reliable cross-platform synchronization.</p>
             </div>
           </div>
 
           <div class="achievement-item">
             <i class="fa-solid fa-bolt achievement-icon"></i>
             <div class="achievement-content">
-              <span class="achievement-title">Automated n8n Ecosystems</span>
-              <p class="achievement-desc">Implemented automated multi-app n8n pipelines, seamlessly syncing webhooks, CRM records, and critical alerts.</p>
+              <span class="achievement-title">Automated n8n &amp; AI Pipelines</span>
+              <p class="achievement-desc">Engineered automated event workflows and AI API integrations, saving 25+ hours of manual data sync monthly.</p>
             </div>
           </div>
 
           <div class="achievement-item">
             <i class="fa-solid fa-cart-shopping achievement-icon"></i>
             <div class="achievement-content">
-              <span class="achievement-title">Shopify E-Commerce Delivery</span>
-              <p class="achievement-desc">Constructed high-converting, mobile-first Shopify themes with tailored Liquid components and payment integrations.</p>
+              <span class="achievement-title">E-Commerce &amp; Payment Solutions</span>
+              <p class="achievement-desc">Constructed high-converting Shopify &amp; WordPress storefronts with tailored Liquid components and payment gateways.</p>
             </div>
           </div>
 
           <div class="achievement-item">
             <i class="fa-solid fa-database achievement-icon"></i>
             <div class="achievement-content">
-              <span class="achievement-title">High-Efficiency Stored Procedures</span>
-              <p class="achievement-desc">Optimized high-volume database queries, automated PDF/Excel reports, and eliminated concurrency deadlocks.</p>
+              <span class="achievement-title">Database &amp; Server Efficiency</span>
+              <p class="achievement-desc">Optimized MySQL stored procedures and MongoDB collections, ensuring zero deadlocks and rapid cloud deployment.</p>
             </div>
           </div>
         </article>
 
-        <!-- SKILLS (Zoe Thompson Box Grid Layout) -->
+        <!-- CORE COMPETENCIES -->
         <article class="resume-section">
-          <h2 class="section-title">SKILLS</h2>
+          <h2 class="section-title">CORE COMPETENCIES</h2>
 
-          <div class="skills-grid-proper">
-            <div class="skill-box highlight">Laravel 10</div>
-            <div class="skill-box highlight">PHP (Core &amp; OOP)</div>
-            <div class="skill-box highlight">Shopify</div>
-            <div class="skill-box highlight">Automation (n8n)</div>
-            <div class="skill-box">Node.js &amp; Express</div>
-            <div class="skill-box">CodeIgniter 3/4</div>
-            <div class="skill-box">MySQL Database</div>
-            <div class="skill-box">Stored Procedures</div>
-            <div class="skill-box">RESTful APIs</div>
-            <div class="skill-box">OAuth 2.0 Security</div>
-            <div class="skill-box">React.js</div>
-            <div class="skill-box">JavaScript (ES6+)</div>
-            <div class="skill-box">Bootstrap 5</div>
-            <div class="skill-box">HTML5 &amp; CSS3</div>
-            <div class="skill-box">Payment Gateways</div>
-            <div class="skill-box">Queues &amp; Cron Jobs</div>
-            <div class="skill-box">Git &amp; GitHub/GitLab</div>
-            <div class="skill-box">Postman API Testing</div>
-            <div class="skill-box">WordPress</div>
-            <div class="skill-box">Database Migrations</div>
-          </div>
-        </article>
-
-        <!-- INTERESTS -->
-        <article class="resume-section">
-          <h2 class="section-title">INTERESTS</h2>
-
-          <div class="interest-item">
-            <div class="interest-title">Workflow Automation &amp; AI Tools</div>
-            <div class="interest-desc">Passionate about event-driven architectures, n8n automations, and AI agent productivity workflows.</div>
+          <div class="competency-item">
+            <div class="competency-title">Scalable Architecture &amp; Security</div>
+            <div class="competency-desc">Clean MVC/Microservices patterns, OAuth 2.0 authentication, webhooks, and asynchronous queue processing.</div>
           </div>
 
-          <div class="interest-item">
-            <div class="interest-title">System Architecture &amp; APIs</div>
-            <div class="interest-desc">Enjoys designing scalable backend patterns, micro-services, and clean API specifications.</div>
+          <div class="competency-item">
+            <div class="competency-title">Server Deployment &amp; DevOps</div>
+            <div class="competency-desc">Hands-on configuration of Nginx, Apache, SSL, domain DNS, cPanel, and hPanel server environments.</div>
           </div>
 
-          <div class="interest-item">
-            <div class="interest-title">Modern Web Trends &amp; UI/UX</div>
-            <div class="interest-desc">Following best practices in responsive design, accessibility, and high-performance frontend engineering.</div>
+          <div class="competency-item">
+            <div class="competency-title">API Testing &amp; Version Control</div>
+            <div class="competency-desc">Comprehensive endpoint testing using Postman/Hoppscotch and collaborative Git workflows (GitHub/GitLab).</div>
           </div>
         </article>
 
@@ -897,8 +1003,8 @@
 
     <!-- RESUME FOOTER -->
     <footer class="resume-footer">
-      <span>Online Portfolio: <a href="index.html">abhayportfolio.site</a></span>
-      <span>Abhay Patel &bull; Web Developer</span>
+      <span>Online Portfolio: <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank">abhay-portfolio-bay-seven.vercel.app</a></span>
+      <span>Abhay Patel &bull; Web Developer (2.5+ Years Exp)</span>
     </footer>
 
   </main>
@@ -919,7 +1025,7 @@
     function downloadDirectPDF() {
       const element = document.getElementById('resume-container');
       const opt = {
-        margin: [8, 10, 8, 10], // top, left, bottom, right in mm
+        margin: [6, 8, 6, 8], // top, left, bottom, right in mm
         filename: 'Abhay_Patel_Resume.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, letterRendering: true },

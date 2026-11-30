@@ -979,14 +979,39 @@
     }
 
     .project-banner {
-      height: 180px;
-      background: var(--project-banner-bg);
+      height: 200px;
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      align-items: flex-end;
+      padding: 16px 20px;
+      background: #0f172a;
+    }
+
+    .project-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      z-index: 1;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.08);
+    }
+
+    .project-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.88) 100%);
+      z-index: 2;
+      transition: background 0.3s ease;
+    }
+
+    .project-card:hover .project-banner-overlay {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.94) 100%);
     }
 
     .project-banner-pattern {
@@ -995,34 +1020,61 @@
       opacity: 0.15;
       background-image: radial-gradient(#38bdf8 1px, transparent 1px);
       background-size: 16px 16px;
+      z-index: 2;
     }
 
     .project-watermark-icon {
-      font-size: 70px;
-      color: rgba(255, 255, 255, 0.08);
+      font-size: 60px;
+      color: rgba(255, 255, 255, 0.12);
       position: absolute;
       right: 15px;
-      bottom: 5px;
+      bottom: 10px;
+      z-index: 2;
     }
 
     .project-banner-content {
       position: relative;
-      z-index: 2;
-      text-align: center;
+      z-index: 3;
+      text-align: left;
+      width: 100%;
     }
 
     .project-tag-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      backdrop-filter: blur(4px);
       color: #38bdf8;
       padding: 4px 12px;
       border-radius: 20px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .btn-live-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #38bdf8;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-live-preview:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      transform: translateY(-1px);
     }
 
     .project-card-body {
@@ -1302,17 +1354,19 @@
        CONTACT SECTION
        ========================================================= */
     .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 50px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
     }
 
     .contact-card-box {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 34px;
+      border-radius: 20px;
+      padding: 38px 42px;
       box-shadow: var(--shadow-card);
+      width: 100%;
+      max-width: 680px;
     }
 
     .contact-card-box h3 {
@@ -2003,6 +2057,17 @@
           </div>
         </div>
 
+        <!-- AI Integration (Featured) -->
+        <div class="skill-card featured-skill" data-cat="automation">
+          <div class="skill-card-icon" style="color: #8b5cf6;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div class="skill-card-info">
+            <h4>AI Integration <span class="skill-card-badge">Key Skill</span></h4>
+            <div class="skill-card-category">LLM APIs, Prompting &amp; Data Workflows</div>
+          </div>
+        </div>
+
         <!-- PHP -->
         <div class="skill-card" data-cat="backend">
           <div class="skill-card-icon" style="color: #777bb4;">
@@ -2058,6 +2123,17 @@
           </div>
         </div>
 
+        <!-- MongoDB -->
+        <div class="skill-card" data-cat="backend">
+          <div class="skill-card-icon" style="color: #47a248;">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <div class="skill-card-info">
+            <h4>MongoDB (NoSQL)</h4>
+            <div class="skill-card-category">Document Schemas &amp; Aggregations</div>
+          </div>
+        </div>
+
         <!-- RESTful APIs & OAuth -->
         <div class="skill-card" data-cat="backend">
           <div class="skill-card-icon" style="color: #38bdf8;">
@@ -2088,6 +2164,17 @@
           <div class="skill-card-info">
             <h4>React.js</h4>
             <div class="skill-card-category">Component Architecture &amp; State</div>
+          </div>
+        </div>
+
+        <!-- Next.js -->
+        <div class="skill-card" data-cat="frontend">
+          <div class="skill-card-icon" style="color: #000000; font-size: 24px; font-weight: 800;">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div class="skill-card-info">
+            <h4>Next.js</h4>
+            <div class="skill-card-category">SSR, SSG &amp; Full Stack Apps</div>
           </div>
         </div>
 
@@ -2157,6 +2244,17 @@
           </div>
         </div>
 
+        <!-- Server Hosting & DevOps -->
+        <div class="skill-card" data-cat="tools">
+          <div class="skill-card-icon" style="color: #3b82f6;">
+            <i class="fa-solid fa-server"></i>
+          </div>
+          <div class="skill-card-info">
+            <h4>Nginx, Apache &amp; cPanel / hPanel</h4>
+            <div class="skill-card-category">Server Setup, DNS, SSL &amp; Deployment</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -2186,11 +2284,13 @@
         <!-- 1. Shakebug -->
         <div class="project-card" data-pcat="fullstack backend">
           <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Shakebug Crash &amp; Bug Platform" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
             <div class="project-banner-pattern"></div>
             <i class="fa-solid fa-bug project-watermark-icon"></i>
             <div class="project-banner-content">
-              <span class="project-tag-pill">Crash &amp; Bug Platform</span>
-              <h3 style="font-size: 24px; color: #fff;">Shakebug</h3>
+              <span class="project-tag-pill"><i class="fa-solid fa-bug"></i> Bug &amp; Crash SDK</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">Shakebug</h3>
             </div>
           </div>
           <div class="project-card-body">
@@ -2209,7 +2309,9 @@
               <button class="btn-detail-modal" onclick="openProjectModal('shakebug')">
                 <i class="fa-solid fa-circle-info"></i> Project Details
               </button>
-              <span style="font-size: 12px; color: var(--emerald);"><i class="fa-solid fa-check"></i> Production Ready</span>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
             </div>
           </div>
         </div>
@@ -2217,11 +2319,13 @@
         <!-- 2. TNCA -->
         <div class="project-card" data-pcat="backend">
           <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80" alt="Tamil Nadu Cricket Association" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
             <div class="project-banner-pattern"></div>
             <i class="fa-solid fa-baseball-bat-ball project-watermark-icon"></i>
             <div class="project-banner-content">
-              <span class="project-tag-pill">Enterprise Sports System</span>
-              <h3 style="font-size: 24px; color: #fff;">TNCA Platform</h3>
+              <span class="project-tag-pill"><i class="fa-solid fa-trophy"></i> Sports Enterprise</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">TNCA Platform</h3>
             </div>
           </div>
           <div class="project-card-body">
@@ -2239,7 +2343,9 @@
               <button class="btn-detail-modal" onclick="openProjectModal('tnca')">
                 <i class="fa-solid fa-circle-info"></i> Project Details
               </button>
-              <span style="font-size: 12px; color: var(--emerald);"><i class="fa-solid fa-check"></i> Enterprise Deployed</span>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
             </div>
           </div>
         </div>
@@ -2247,11 +2353,13 @@
         <!-- 3. Reserve My Table -->
         <div class="project-card" data-pcat="fullstack">
           <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Reserve My Table Platform" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
             <div class="project-banner-pattern"></div>
             <i class="fa-solid fa-utensils project-watermark-icon"></i>
             <div class="project-banner-content">
-              <span class="project-tag-pill">Hospitality Platform</span>
-              <h3 style="font-size: 24px; color: #fff;">Reserve My Table (RMT)</h3>
+              <span class="project-tag-pill"><i class="fa-solid fa-utensils"></i> Hospitality Booking</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">Reserve My Table (RMT)</h3>
             </div>
           </div>
           <div class="project-card-body">
@@ -2270,7 +2378,9 @@
               <button class="btn-detail-modal" onclick="openProjectModal('rmt')">
                 <i class="fa-solid fa-circle-info"></i> Project Details
               </button>
-              <span style="font-size: 12px; color: var(--emerald);"><i class="fa-solid fa-check"></i> Live in Australia</span>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
             </div>
           </div>
         </div>
@@ -2278,11 +2388,13 @@
         <!-- 4. Eroster -->
         <div class="project-card" data-pcat="fullstack">
           <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Eroster Staff Scheduling System" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
             <div class="project-banner-pattern"></div>
             <i class="fa-solid fa-calendar-check project-watermark-icon"></i>
             <div class="project-banner-content">
-              <span class="project-tag-pill">Workforce Management</span>
-              <h3 style="font-size: 24px; color: #fff;">Eroster System</h3>
+              <span class="project-tag-pill"><i class="fa-solid fa-user-shield"></i> AI Biometrics</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">Eroster System</h3>
             </div>
           </div>
           <div class="project-card-body">
@@ -2301,7 +2413,9 @@
               <button class="btn-detail-modal" onclick="openProjectModal('eroster')">
                 <i class="fa-solid fa-circle-info"></i> Project Details
               </button>
-              <span style="font-size: 12px; color: var(--emerald);"><i class="fa-solid fa-check"></i> AI Integrated</span>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
             </div>
           </div>
         </div>
@@ -2309,11 +2423,13 @@
         <!-- 5. n8n Automation Engine -->
         <div class="project-card" data-pcat="automation">
           <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="n8n Enterprise Automation" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
             <div class="project-banner-pattern"></div>
             <i class="fa-solid fa-diagram-project project-watermark-icon"></i>
             <div class="project-banner-content">
-              <span class="project-tag-pill">Workflow Automation</span>
-              <h3 style="font-size: 24px; color: #fff;">n8n Automation Hub</h3>
+              <span class="project-tag-pill"><i class="fa-solid fa-network-wired"></i> Workflow Automation</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">n8n Automation Hub</h3>
             </div>
           </div>
           <div class="project-card-body">
@@ -2332,7 +2448,9 @@
               <button class="btn-detail-modal" onclick="openProjectModal('n8n')">
                 <i class="fa-solid fa-circle-info"></i> Project Details
               </button>
-              <span style="font-size: 12px; color: var(--emerald);"><i class="fa-solid fa-check"></i> 100% Automated</span>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
             </div>
           </div>
         </div>
@@ -2340,11 +2458,13 @@
         <!-- 6. Custom Shopify E-Commerce Store -->
         <div class="project-card" data-pcat="automation fullstack">
           <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Custom Shopify E-Commerce Store" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
             <div class="project-banner-pattern"></div>
             <i class="fa-brands fa-shopify project-watermark-icon"></i>
             <div class="project-banner-content">
-              <span class="project-tag-pill">E-Commerce Development</span>
-              <h3 style="font-size: 24px; color: #fff;">Shopify Store Architecture</h3>
+              <span class="project-tag-pill"><i class="fa-brands fa-shopify"></i> Shopify E-Commerce</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">Shopify Store Architecture</h3>
             </div>
           </div>
           <div class="project-card-body">
@@ -2363,7 +2483,44 @@
               <button class="btn-detail-modal" onclick="openProjectModal('shopify')">
                 <i class="fa-solid fa-circle-info"></i> Project Details
               </button>
-              <span style="font-size: 12px; color: var(--emerald);"><i class="fa-solid fa-check"></i> High Conversion</span>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Next.js & AI Web Platform -->
+        <div class="project-card" data-pcat="fullstack automation">
+          <div class="project-banner">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Next.js AI Integration Platform" class="project-img" loading="lazy">
+            <div class="project-banner-overlay"></div>
+            <div class="project-banner-pattern"></div>
+            <i class="fa-solid fa-wand-magic-sparkles project-watermark-icon"></i>
+            <div class="project-banner-content">
+              <span class="project-tag-pill"><i class="fa-solid fa-bolt"></i> Next.js &amp; AI</span>
+              <h3 style="font-size: 22px; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">AI SaaS Platform</h3>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <h4 class="project-card-title">Next.js 14 AI Web Application</h4>
+            <p class="project-card-desc">
+              Modern full-stack web application leveraging Next.js App Router, React Server Components, MongoDB database storage, and AI API integrations for real-time document analysis and automated data summarization.
+            </p>
+            <div class="project-tech-tags">
+              <span class="tech-pill highlight">Next.js 14</span>
+              <span class="tech-pill">React.js</span>
+              <span class="tech-pill">AI Integration</span>
+              <span class="tech-pill">MongoDB</span>
+              <span class="tech-pill">Tailwind CSS</span>
+            </div>
+            <div class="project-card-footer">
+              <button class="btn-detail-modal" onclick="openProjectModal('aisaas')">
+                <i class="fa-solid fa-circle-info"></i> Project Details
+              </button>
+              <a href="https://abhay-portfolio-bay-seven.vercel.app/" target="_blank" class="btn-live-preview">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
             </div>
           </div>
         </div>
@@ -2574,35 +2731,19 @@
               <span style="font-size: 12px; color: var(--text-dim);"><i class="fa-solid fa-map-pin"></i> Open to Remote</span>
             </div>
           </div>
-        </div>
 
-        <!-- Contact Form Right -->
-        <div class="contact-form-wrapper">
-          <form id="portfolioContactForm" onsubmit="handleFormSubmit(event)">
-            <div class="form-group">
-              <label class="form-label" for="userName">Your Full Name</label>
-              <input type="text" id="userName" class="form-control" placeholder="e.g. Rahul Sharma" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="userEmail">Your Email Address</label>
-              <input type="email" id="userEmail" class="form-control" placeholder="e.g. rahul@example.com" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="userSubject">Project or Inquiry Type</label>
-              <input type="text" id="userSubject" class="form-control" placeholder="e.g. Web Development / n8n Automation / Shopify" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="userMessage">Your Message</label>
-              <textarea id="userMessage" class="form-control" placeholder="Tell me about your project, timeline, and goals..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
-              <i class="fa-solid fa-paper-plane"></i> Send Message
-            </button>
-          </form>
+          <!-- Quick Action Buttons -->
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-subtle);">
+            <a href="mailto:abhaypatel07578@gmail.com" class="btn btn-primary" style="flex: 1; min-width: 200px; justify-content: center;">
+              <i class="fa-solid fa-paper-plane"></i> Email Me Directly
+            </a>
+            <a href="https://wa.me/919106559022?text=Hello%20Abhay,%20I%20saw%20your%20portfolio!" target="_blank" class="btn btn-outline" style="flex: 1; min-width: 200px; justify-content: center; color: #25d366; border-color: rgba(37, 211, 102, 0.4);">
+              <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <a href="tel:9106559022" class="btn btn-outline" style="min-width: 130px; justify-content: center;">
+              <i class="fa-solid fa-phone"></i> Call Me
+            </a>
+          </div>
         </div>
 
       </div>
@@ -2793,6 +2934,8 @@
       shakebug: {
         category: 'Full Stack & Webhook Ecosystem',
         title: 'Shakebug Crash & Bug Reporting Platform',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
         desc: 'Developed and maintained an enterprise bug and crash reporting system built for web and mobile developers. The platform enables automated error capture, user session diagnostics, and Chrome Extension web reporting.',
         highlights: [
           'Engineered bug tracking, remote crash diagnostics, and remote code execution capture modules.',
@@ -2805,6 +2948,8 @@
       tnca: {
         category: 'Enterprise Sports Management & Migration',
         title: 'Tamil Nadu Cricket Association (TNCA)',
+        image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
         desc: 'Spearheaded the complete system architecture upgrade for the official state cricket association, modernizing a legacy CodeIgniter 1 system to CodeIgniter 4 to achieve optimal security, query efficiency, and maintainability.',
         highlights: [
           'Redesigned backend modules for player slot booking, tournament registration, and camp administration.',
@@ -2817,6 +2962,8 @@
       rmt: {
         category: 'Hospitality & Real-Time Booking',
         title: 'Reserve My Table (RMT)',
+        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
         desc: 'Developed an online multi-venue table booking system tailored for Australian restaurant venues, giving patrons instant access to menu information, slot reservations, and automated confirmation workflows.',
         highlights: [
           'Engineered table inventory and conflict-free booking slot algorithms for multiple venue branches.',
@@ -2829,6 +2976,8 @@
       eroster: {
         category: 'Workforce Management & AI Biometrics',
         title: 'Eroster - Staff Rostering with Facial Recognition',
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
         desc: 'Engineered a modern workforce shift scheduling and time-tracking application with touchless facial recognition authentication for contactless, anti-tampering staff attendance.',
         highlights: [
           'Integrated facial recognition authentication API for secure and instant staff clock-in/out verification.',
@@ -2841,6 +2990,8 @@
       n8n: {
         category: 'Automation & Event Integrations',
         title: 'n8n Enterprise Automation Engine',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
         desc: 'Designed and deployed multi-app event-driven automation pipelines connecting webhooks, databases, SaaS tools, and communication channels without manual intervention.',
         highlights: [
           'Engineered automated pipelines syncing CRM contacts, payment notifications, and project management tools in real time.',
@@ -2853,6 +3004,8 @@
       shopify: {
         category: 'E-Commerce Store & Liquid Architecture',
         title: 'Custom Shopify E-Commerce Storefront',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
         desc: 'Crafted a bespoke, high-converting Shopify online store with custom Liquid theme development, lightning-fast mobile optimization, and tailored checkout enhancements.',
         highlights: [
           'Developed custom Liquid sections and blocks allowing non-technical store managers to update dynamic landing pages.',
@@ -2861,6 +3014,20 @@
           'Optimized Core Web Vitals to achieve high mobile performance and rapid page load speeds.'
         ],
         tech: ['Shopify', 'Liquid', 'JavaScript (ES6)', 'HTML5 & SCSS', 'Shopify Admin API', 'Conversion UX Optimization']
+      },
+      aisaas: {
+        category: 'Full Stack & AI Integration',
+        title: 'Next.js 14 AI Web Application',
+        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
+        liveUrl: 'https://abhay-portfolio-bay-seven.vercel.app/',
+        desc: 'Built a responsive AI-augmented SaaS web application with Next.js 14 App Router, MongoDB data storage, and external AI API integration for instant content summarization and smart data indexing.',
+        highlights: [
+          'Architected server-side rendering (SSR) and client components using Next.js 14 App Router.',
+          'Connected OpenAI/Claude API endpoints with automated prompt templating and streaming responses.',
+          'Integrated MongoDB collections for user session histories and asynchronous analytics caching.',
+          'Styled clean, modern dark/light responsive interface using Tailwind CSS and Framer-style transitions.'
+        ],
+        tech: ['Next.js 14', 'React.js', 'AI Integration', 'MongoDB', 'Node.js', 'Tailwind CSS', 'RESTful APIs']
       }
     };
 
@@ -2875,7 +3042,13 @@
       let highlightsHtml = data.highlights.map(h => `<li>${h}</li>`).join('');
 
       modalDynamicContent.innerHTML = `
-        <div class="modal-category">${data.category}</div>
+        <div style="position: relative; height: 210px; border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--border-color);">
+          <img src="${data.image}" alt="${data.title}" style="width: 100%; height: 100%; object-fit: cover;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.85) 100%);"></div>
+          <div style="position: absolute; bottom: 12px; left: 16px;">
+            <span class="project-tag-pill" style="margin-bottom: 0;">${data.category}</span>
+          </div>
+        </div>
         <h3 class="modal-title">${data.title}</h3>
         <p class="modal-desc">${data.desc}</p>
         <h4 class="modal-highlights-title"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Key Technical Deliverables</h4>
@@ -2886,11 +3059,14 @@
         <div class="modal-tech-list">
           ${techHtml}
         </div>
-        <div style="display: flex; gap: 12px; margin-top: 10px;">
-          <a href="#contact" onclick="closeProjectModal()" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
-            <i class="fa-solid fa-envelope"></i> Discuss Similar Project
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+          <a href="${data.liveUrl || 'https://abhay-portfolio-bay-seven.vercel.app/'}" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo Preview
           </a>
-          <button onclick="closeProjectModal()" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;">
+          <a href="#contact" onclick="closeProjectModal()" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;">
+            <i class="fa-solid fa-envelope"></i> Discuss Project
+          </a>
+          <button onclick="closeProjectModal()" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px; margin-left: auto;">
             Close
           </button>
         </div>
@@ -2931,23 +3107,7 @@
       }, 3000);
     }
 
-    // 10. Contact Form Handling
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('userName').value;
-      const email = document.getElementById('userEmail').value;
-      const subject = document.getElementById('userSubject').value;
-      const message = document.getElementById('userMessage').value;
-
-      // Create mailto link as instant fallback
-      const mailtoLink = `mailto:abhaypatel07578@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
-      window.location.href = mailtoLink;
-
-      showToast('Opening email client to send your message!');
-      document.getElementById('portfolioContactForm').reset();
-    }
-
-    // 11. Interactive Particle Canvas Background with Theme Awareness
+    // 10. Interactive Particle Canvas Background with Theme Awareness
     const canvas = document.getElementById('particle-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
