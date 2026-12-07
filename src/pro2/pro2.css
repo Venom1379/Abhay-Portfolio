@@ -4,6 +4,46 @@
    Strictly scoped under .pro2-root (leaves / homepage untouched)
    ========================================================================== */
 
+html {
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+.pro2-root,
+.pro2-root *,
+.pro2-root *::before,
+.pro2-root *::after {
+  box-sizing: border-box;
+}
+
+.pro2-root h1,
+.pro2-root h2,
+.pro2-root h3,
+.pro2-root h4,
+.pro2-root p,
+.pro2-root ul,
+.pro2-root ol {
+  margin: 0;
+  padding: 0;
+}
+
+.pro2-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pro2-root button,
+.pro2-root input,
+.pro2-root textarea {
+  font-family: inherit;
+}
+
 .pro2-root {
   --ent-bg: #ffffff;
   --ent-surface: #f4f6f9;
