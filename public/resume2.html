@@ -629,21 +629,26 @@
         align-items: stretch;
       }
       .action-right {
+        flex-wrap: wrap;
         justify-content: stretch;
       }
       .action-right .btn {
-        flex: 1;
+        flex: 1 1 auto;
         justify-content: center;
       }
       .resume-wrapper {
-        padding: 22px 16px;
+        padding: 20px 14px;
       }
       .resume-grid {
         grid-template-columns: 1fr;
         row-gap: 14px;
       }
+      .skills-grid-proper,
       .training-grid {
         grid-template-columns: 1fr;
+      }
+      .skill-box.full-width {
+        grid-column: span 1;
       }
     }
   </style>
@@ -666,7 +671,7 @@
       <a href="resume.html" class="btn btn-secondary" title="Switch to Resume With Portfolio Link">
         <i class="fa-solid fa-link"></i> With Portfolio Link
       </a>
-      <a href="index.html" class="btn btn-secondary">
+      <a href="/" class="btn btn-secondary">
         <i class="fa-solid fa-arrow-left"></i> Portfolio
       </a>
       <button onclick="downloadDirectPDF(this)" class="btn btn-secondary" title="Direct PDF Download via JS">

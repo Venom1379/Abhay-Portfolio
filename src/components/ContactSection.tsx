@@ -31,13 +31,13 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div
               className="surface-panel"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <Mail size={19} color="var(--accent-sky)" />
-                <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                <Mail size={19} color="var(--accent-sky)" style={{ flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Direct Email</div>
-                  <a href={`mailto:${PROFILE.email}`} style={{ fontWeight: 600, fontSize: 15 }}>
+                  <a href={`mailto:${PROFILE.email}`} style={{ fontWeight: 600, fontSize: 15, wordBreak: 'break-word' }}>
                     {PROFILE.email}
                   </a>
                 </div>
@@ -59,11 +59,11 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
 
             <div
               className="surface-panel"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <Phone size={19} color="#818cf8" />
-                <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                <Phone size={19} color="#818cf8" style={{ flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Phone &amp; WhatsApp</div>
                   <a href={`tel:${PROFILE.phoneRaw}`} style={{ fontWeight: 600, fontSize: 15 }}>
                     {PROFILE.phoneDisplay}

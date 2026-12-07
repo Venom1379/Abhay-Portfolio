@@ -36,13 +36,13 @@ export function Pro2Contact({ onNotify, onNavigate }: Pro2ContactProps) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div
               className="ent-dark-panel"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <Mail size={19} color="#93c5fd" />
-                <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                <Mail size={19} color="#93c5fd" style={{ flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Direct Email</div>
-                  <a href={`mailto:${ENT_PROFILE.email}`} style={{ fontWeight: 600, fontSize: 15 }}>
+                  <a href={`mailto:${ENT_PROFILE.email}`} style={{ fontWeight: 600, fontSize: 15, wordBreak: 'break-word' }}>
                     {ENT_PROFILE.email}
                   </a>
                 </div>
@@ -65,11 +65,11 @@ export function Pro2Contact({ onNotify, onNavigate }: Pro2ContactProps) {
 
             <div
               className="ent-dark-panel"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', gap: 12 }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <Phone size={19} color="#93c5fd" />
-                <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                <Phone size={19} color="#93c5fd" style={{ flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Phone &amp; WhatsApp</div>
                   <a href={`tel:${ENT_PROFILE.phoneRaw}`} style={{ fontWeight: 600, fontSize: 15 }}>
                     {ENT_PROFILE.phoneDisplay}
