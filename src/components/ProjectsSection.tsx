@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight, Check, Github, Maximize2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ExternalLink,
+  Images,
+  LayoutGrid,
+  Maximize2,
+  Puzzle,
+} from 'lucide-react';
 import { PROJECTS, type ProjectCaseStudy } from '../data/portfolioData';
+import { navigateToPath } from '../utils/navigation';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,6 +21,9 @@ interface ProjectsSectionProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
   onScrollToY: (y: number, targetEl?: HTMLElement | null) => void;
 }
+
+const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
+const TOTAL_SLIDES = FEATURED_PROJECTS.length + 1;
 
 export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -44,8 +58,8 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
           anticipatePin: 1,
           onUpdate: (self) => {
             const idx = Math.min(
-              PROJECTS.length - 1,
-              Math.max(0, Math.round(self.progress * (PROJECTS.length - 1)))
+              TOTAL_SLIDES - 1,
+              Math.max(0, Math.round(self.progress * (TOTAL_SLIDES - 1)))
             );
             setActiveIndex(idx);
           },
@@ -62,18 +76,22 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
   }, []);
 
   const jumpToSlide = (idx: number) => {
-    const clamped = Math.max(0, Math.min(PROJECTS.length - 1, idx));
+    const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
     setActiveIndex(clamped);
 
     if (window.innerWidth >= 961 && stRef.current) {
       const st = stRef.current;
-      const ratio = PROJECTS.length > 1 ? clamped / (PROJECTS.length - 1) : 0;
+      const ratio = TOTAL_SLIDES > 1 ? clamped / (TOTAL_SLIDES - 1) : 0;
       const targetY = st.start + (st.end - st.start) * ratio;
       onScrollToY(targetY);
       return;
     }
 
-    const card = document.getElementById(`project-slide-${PROJECTS[clamped].id}`);
+    const targetId =
+      clamped < FEATURED_PROJECTS.length
+        ? `project-slide-${FEATURED_PROJECTS[clamped].id}`
+        : 'project-slide-more';
+    const card = document.getElementById(targetId);
     if (card) {
       onScrollToY(0, card);
     }
@@ -85,18 +103,19 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
         <div className="projects-top-bar">
           <div>
             <div className="section-kicker">
-              <span>02 // Featured Case Studies</span>
+              <span>02 // Projects I Worked On</span>
             </div>
             <h2 className="section-title" style={{ marginBottom: 8 }}>
-              Products Engineered in Production
+              Production Projects I Worked On
             </h2>
             <p className="section-desc" style={{ fontSize: 15 }}>
-              Scroll to move horizontally across verified platforms—each pairing visual browser
-              mockups with business context and architectural execution.
+              Showing {FEATURED_PROJECTS.length} featured highlights from {PROJECTS.length}{' '}
+              production websites and applications I built and maintained—explore my work and
+              live screenshots.
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
@@ -111,23 +130,36 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
               className="font-mono"
               style={{ fontSize: 12, color: 'var(--accent-sky)', minWidth: 58, textAlign: 'center' }}
             >
-              0{activeIndex + 1} / 0{PROJECTS.length}
+              0{activeIndex + 1} / 0{TOTAL_SLIDES}
             </span>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={() => jumpToSlide(activeIndex + 1)}
-              disabled={activeIndex === PROJECTS.length - 1}
+              disabled={activeIndex === TOTAL_SLIDES - 1}
               aria-label="Next project"
             >
               Next
               <ArrowRight size={14} />
             </button>
+
+            <a
+              href="/projects"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPath('/projects');
+              }}
+              className="btn btn-primary btn-sm"
+            >
+              <LayoutGrid size={14} />
+              View All {PROJECTS.length} Projects
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
 
         <nav className="projects-jump-bar" aria-label="Jump to project">
-          {PROJECTS.map((project, idx) => (
+          {FEATURED_PROJECTS.map((project, idx) => (
             <button
               key={project.id}
               type="button"
@@ -137,12 +169,19 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
               {project.index} &middot; {project.name.split('(')[0].trim()}
             </button>
           ))}
+          <button
+            type="button"
+            className={`jump-chip ${activeIndex === FEATURED_PROJECTS.length ? 'active' : ''}`}
+            onClick={() => jumpToSlide(FEATURED_PROJECTS.length)}
+          >
+            + More ({PROJECTS.length})
+          </button>
         </nav>
       </div>
 
       <div className="projects-viewport">
         <div ref={trackRef} className="projects-track">
-          {PROJECTS.map((project) => (
+          {FEATURED_PROJECTS.map((project) => (
             <article
               key={project.id}
               id={`project-slide-${project.id}`}
@@ -157,10 +196,24 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
                         <span style={{ background: '#f59e0b' }} />
                         <span style={{ background: '#10b981' }} />
                       </div>
-                      <div className="chrome-url">{project.browserUrl}</div>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="chrome-url"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                      >
+                        <span>{project.browserUrl}</span>
+                        <ExternalLink size={10} />
+                      </a>
                     </div>
                     <div className="mockup-screen">
-                      <img src={project.image} alt={project.name} loading="lazy" />
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        loading="lazy"
+                        style={{ objectPosition: 'top center' }}
+                      />
                     </div>
                   </div>
 
@@ -212,14 +265,14 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
                 <h3 style={{ fontSize: 24, fontWeight: 700, marginBottom: 14 }}>{project.name}</h3>
 
                 <div className="story-card">
-                  <div className="story-label">Business Problem</div>
+                  <div className="story-label">Project Context</div>
                   <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                     {project.businessProblem}
                   </p>
                 </div>
 
                 <div className="story-card">
-                  <div className="story-label">Product &amp; System Solution</div>
+                  <div className="story-label">What I Built &amp; Delivered</div>
                   <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                     {project.technicalSolution}
                   </p>
@@ -254,24 +307,84 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
                     onClick={() => onSelectProject(project)}
                   >
                     <Maximize2 size={13} />
-                    Explore Case Study
+                    {project.screenshots && project.screenshots.length > 1
+                      ? `Project Details (${project.screenshots.length} Shots)`
+                      : 'Project Details'}
                   </button>
 
-                  {project.githubUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <ExternalLink size={13} />
+                    Live Site
+                  </a>
+
+                  {project.extensionUrl && (
                     <a
-                      href={project.githubUrl}
+                      href={project.extensionUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="btn btn-secondary btn-sm"
                     >
-                      <Github size={13} />
-                      GitHub
+                      <Puzzle size={13} />
+                      Extension
                     </a>
                   )}
                 </div>
               </div>
             </article>
           ))}
+
+          <article id="project-slide-more" className="project-showcase-slide project-more-slide">
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '36px 20px' }}>
+              <div
+                className="font-mono"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  fontSize: 12,
+                  color: 'var(--accent-sky)',
+                  marginBottom: 12,
+                }}
+              >
+                <Images size={15} />
+                COMPLETE PRODUCTION ARCHIVE ({PROJECTS.length} PROJECTS)
+              </div>
+              <h3 style={{ fontSize: 30, fontWeight: 700, marginBottom: 12 }}>
+                Explore All {PROJECTS.length} Live Projects &amp; Screenshots
+              </h3>
+              <p
+                style={{
+                  fontSize: 15,
+                  color: 'var(--text-secondary)',
+                  maxWidth: 560,
+                  margin: '0 auto 24px',
+                  lineHeight: 1.65,
+                }}
+              >
+                Browse the full portfolio across Laravel, CodeIgniter 3 &amp; 4, React, Node.js,
+                Shopify, WordPress, Core PHP, and n8n—including CarePlus, PCCVisas, Beautiful
+                Schools, Peoplo, VDAC, Dosh Capital, Regrow, NaturContact, Ravindrabharathi, TGDT
+                Culture, and ClickBidTravel.
+              </p>
+              <a
+                href="/projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToPath('/projects');
+                }}
+                className="btn btn-primary"
+              >
+                <LayoutGrid size={16} />
+                Open Full Projects Directory
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>

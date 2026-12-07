@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Briefcase, Check, FileText, GraduationCap } from 'lucide-react';
+import { Briefcase, Check, GraduationCap } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -63,22 +63,11 @@ export function ExperienceSection() {
             <div className="section-kicker">
               <span>04 // Experience &amp; Education</span>
             </div>
-            <h2 className="section-title">Verified journey &amp; academic foundation.</h2>
-            <p className="section-desc" style={{ marginBottom: 24 }}>
-              2.5+ years of production engineering across Laravel, CodeIgniter 4, Node.js, Shopify,
-              and n8n automation—grounded in MCA and BCA computer application degrees.
+            <h2 className="section-title">Work experience &amp; academic foundation.</h2>
+            <p className="section-desc">
+              2.5+ years of production Web Developer experience across Laravel, CodeIgniter 4,
+              Node.js, React, Shopify, and n8n automation—grounded in MCA and BCA degrees.
             </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <a href="/resume.html" className="btn btn-primary btn-sm">
-                <FileText size={14} />
-                Download Resume (With Link)
-              </a>
-              <a href="/resume2.html" className="btn btn-secondary btn-sm">
-                <FileText size={14} />
-                No-Link Version
-              </a>
-            </div>
           </div>
 
           <div className="timeline-track">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, FileText, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -10,9 +10,9 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { id: 'hero', label: 'Overview' },
-  { id: 'architecture', label: 'Architecture' },
-  { id: 'projects', label: 'Case Studies' },
-  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'architecture', label: 'Systems' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'capabilities', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -54,16 +54,12 @@ export function Navbar({ activeSection, scrolled, onNavigate }: NavbarProps) {
           </ul>
 
           <div className="nav-actions">
-            <a href="/resume.html" className="btn btn-secondary btn-sm nav-desktop-cta">
-              <FileText size={14} />
-              Resume
-            </a>
             <button
               type="button"
               className="btn btn-primary btn-sm nav-desktop-cta"
               onClick={() => go('contact')}
             >
-              Let&apos;s Talk
+              Hire / Contact
               <ArrowUpRight size={14} />
             </button>
 
@@ -91,20 +87,15 @@ export function Navbar({ activeSection, scrolled, onNavigate }: NavbarProps) {
                 {item.label}
               </button>
             ))}
-            <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
-              <a href="/resume.html" className="btn btn-secondary btn-sm" style={{ flex: 1 }}>
-                <FileText size={14} />
-                Resume
-              </a>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                style={{ flex: 1 }}
-                onClick={() => go('contact')}
-              >
-                Let&apos;s Talk
-              </button>
-            </div>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              style={{ marginTop: 6 }}
+              onClick={() => go('contact')}
+            >
+              Hire / Contact
+              <ArrowUpRight size={14} />
+            </button>
           </div>
         )}
       </div>

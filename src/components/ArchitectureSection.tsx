@@ -63,12 +63,12 @@ export function ArchitectureSection() {
         <div className="arch-stage-anim">
           <div className="section-kicker">
             <Layers size={14} />
-            <span>01 // Connected Product Systems</span>
+            <span>01 // Engineering Workflow</span>
           </div>
-          <h2 className="section-title">How interface, API &amp; data work together.</h2>
+          <h2 className="section-title">How I connect UI, APIs &amp; databases.</h2>
           <p className="section-desc">
-            Every product I architect links clean user interfaces with validated backend logic,
-            transactional databases, and automated background workflows.
+            Across production teams, I build full-stack modules that link responsive interfaces
+            with validated backend controllers, relational databases, and background workflows.
           </p>
         </div>
 

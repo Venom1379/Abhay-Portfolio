@@ -38,12 +38,12 @@ export function CapabilitiesSection() {
     <section ref={sectionRef} id="capabilities" className="section-block">
       <div className="container">
         <div className="section-kicker">
-          <span>03 // Technical Capabilities</span>
+          <span>03 // Technical Skills</span>
         </div>
-        <h2 className="section-title">Full-spectrum product engineering.</h2>
+        <h2 className="section-title">Core Web Development &amp; Backend Skills.</h2>
         <p className="section-desc">
-          Structured across backend systems, user-facing storefronts, relational databases, and
-          automated workflows.
+          Hands-on production skills across backend frameworks, frontend UI, relational and NoSQL
+          databases, and workflow automation.
         </p>
 
         <div className="capabilities-grid">

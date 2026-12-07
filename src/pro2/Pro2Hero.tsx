@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Building2, FileText, Layers, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Building2, Layers, Mail, ShieldCheck } from 'lucide-react';
 import { ENT_PROFILE } from './pro2Data';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -79,14 +79,9 @@ export function Pro2Hero({ onNavigate }: Pro2HeroProps) {
                 className="ent-btn ent-btn-primary"
                 onClick={() => onNavigate('p2-projects')}
               >
-                View Projects
+                Projects I Worked On
                 <ArrowRight size={16} />
               </button>
-
-              <a href="/resume.html" className="ent-btn ent-btn-outline">
-                <FileText size={15} />
-                Download Resume
-              </a>
 
               <button
                 type="button"
@@ -94,7 +89,7 @@ export function Pro2Hero({ onNavigate }: Pro2HeroProps) {
                 onClick={() => onNavigate('p2-contact')}
               >
                 <Mail size={15} />
-                Contact Me
+                Contact for Role
               </button>
             </div>
 

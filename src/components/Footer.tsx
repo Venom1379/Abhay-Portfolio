@@ -40,9 +40,9 @@ export function Footer({ onNavigate }: FooterProps) {
         <nav style={{ display: 'flex', flexWrap: 'wrap', gap: 18, fontSize: 13.5 }} aria-label="Footer navigation">
           {[
             { id: 'hero', label: 'Overview' },
-            { id: 'architecture', label: 'Architecture' },
-            { id: 'projects', label: 'Case Studies' },
-            { id: 'capabilities', label: 'Capabilities' },
+            { id: 'architecture', label: 'Systems' },
+            { id: 'projects', label: 'Projects' },
+            { id: 'capabilities', label: 'Skills' },
             { id: 'experience', label: 'Experience' },
             { id: 'contact', label: 'Contact' },
           ].map((item) => (
@@ -61,9 +61,6 @@ export function Footer({ onNavigate }: FooterProps) {
               {item.label}
             </button>
           ))}
-          <a href="/resume.html" style={{ color: 'var(--accent-sky)', fontWeight: 600 }}>
-            Resume
-          </a>
         </nav>
       </div>
     </footer>

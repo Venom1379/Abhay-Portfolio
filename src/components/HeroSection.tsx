@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Database,
-  FileText,
   Layers,
   Mail,
   Webhook,
@@ -134,22 +133,17 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 className="btn btn-primary"
                 onClick={() => onNavigate('projects')}
               >
-                Explore Case Studies
+                Projects I Worked On
                 <ArrowRight size={16} />
               </button>
 
-              <a href="/resume.html" className="btn btn-secondary">
-                <FileText size={15} />
-                Download Resume
-              </a>
-
               <button
                 type="button"
-                className="btn btn-ghost"
+                className="btn btn-secondary"
                 onClick={() => onNavigate('contact')}
               >
                 <Mail size={15} />
-                Contact
+                Contact for Role
               </button>
             </div>
 

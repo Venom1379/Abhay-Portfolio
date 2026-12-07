@@ -13,13 +13,24 @@ export interface ProductFlow {
   }>;
 }
 
+export interface ProjectScreenshot {
+  label: string;
+  image: string;
+  sourceUrl: string;
+}
+
 export interface ProjectCaseStudy {
   id: string;
   index: string;
   name: string;
   category: string;
+  stackGroup: 'Laravel' | 'CodeIgniter' | 'React / Node' | 'WordPress' | 'Shopify' | 'Core PHP';
+  featured?: boolean;
   browserUrl: string;
+  liveUrl: string;
+  extensionUrl?: string;
   image: string;
+  screenshots?: ProjectScreenshot[];
   uiModuleLabel: string;
   uiModuleMetrics: Array<{ label: string; value: string }>;
   businessProblem: string;
@@ -28,7 +39,6 @@ export interface ProjectCaseStudy {
   technologies: string[];
   keyFeatures: string[];
   endpointHint: string;
-  githubUrl?: string;
 }
 
 export interface CapabilityPillar {
@@ -55,20 +65,18 @@ export interface ExperienceItem {
 export const PROFILE = {
   name: 'Abhay Patel',
   initials: 'AP',
-  concept: 'Digital Product Architect',
-  role: 'Web Developer & Backend Engineer',
-  headlineTop: 'Digital Product',
-  headlineBottom: 'Architect.',
+  concept: 'Web Developer',
+  role: 'PHP, Laravel & Full-Stack Engineer',
+  headlineTop: 'Abhay Patel',
+  headlineBottom: 'Web Developer.',
   introduction:
-    "I'm Abhay Patel — a Web Developer & Backend Engineer designing complete digital products, scalable Laravel and Node.js systems, seamless API integrations, and high-converting storefronts.",
+    "I'm Abhay Patel — a Web Developer with 2.5+ years of production experience building scalable PHP, Laravel, CodeIgniter 3 & 4, Node.js, React, and MySQL web applications. Open to full-time Web Developer and Backend Engineer roles.",
   location: 'Surat, Gujarat, India',
   email: 'abhaypatel07578@gmail.com',
   phoneDisplay: '+91 9106559022',
   phoneRaw: '9106559022',
   whatsappUrl:
-    'https://wa.me/919106559022?text=Hello%20Abhay,%20I%20viewed%20your%20Digital%20Product%20Architect%20portfolio.',
-  githubUrl: 'https://github.com/Venom1379',
-  linkedinUrl: 'https://linkedin.com',
+    'https://wa.me/919106559022?text=Hello%20Abhay,%20I%20saw%20your%20Web%20Developer%20portfolio%20and%20would%20like%20to%20connect%20regarding%20a%20role.',
   coreFocus: [
     'PHP & Laravel',
     'CodeIgniter 3 & 4',
@@ -226,194 +234,623 @@ export const PRODUCT_FLOWS: ProductFlow[] = [
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    id: 'artist-management',
+    id: 'shakebug',
     index: '01',
-    name: 'Artist Management Platform',
-    category: 'Laravel • Registration & Approval System',
-    browserUrl: 'artist-platform.internal/approvals',
-    image:
-      'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80',
-    uiModuleLabel: 'Approval Pipeline',
+    name: 'Shakebug SDK & Chrome Extension',
+    category: 'CodeIgniter 3 & PHP • Bug Telemetry & Extension',
+    stackGroup: 'CodeIgniter',
+    featured: true,
+    browserUrl: 'www.shakebug.com',
+    liveUrl: 'https://www.shakebug.com/',
+    extensionUrl:
+      'https://chromewebstore.google.com/detail/screen-recorder-with-bug/lffelidegdlllfdjfmfklolcfgaigleb?utm_medium=cpc&utm_source=campaign1',
+    image: '/screenshots/shakebug.png',
+    screenshots: [
+      {
+        label: 'Live Platform',
+        image: '/screenshots/shakebug.png',
+        sourceUrl: 'https://www.shakebug.com/',
+      },
+      {
+        label: 'Chrome Web Store Extension',
+        image: '/screenshots/shakebug-extension.png',
+        sourceUrl:
+          'https://chromewebstore.google.com/detail/screen-recorder-with-bug/lffelidegdlllfdjfmfklolcfgaigleb?utm_medium=cpc&utm_source=campaign1',
+      },
+      {
+        label: 'SaaS Pricing & Plans',
+        image: '/screenshots/shakebug-product.png',
+        sourceUrl: 'https://www.shakebug.com/pricing',
+      },
+    ],
+    uiModuleLabel: 'Crash Telemetry & Extension',
     uiModuleMetrics: [
-      { label: 'Workflow', value: 'Multi-Stage Review' },
-      { label: 'Core Engine', value: 'Laravel & MySQL' },
+      { label: 'Database', value: 'Stored Procs' },
+      { label: 'Extension', value: 'Chrome Store' },
     ],
     businessProblem:
-      'Event teams needed an organized system to onboard cultural artists, validate submissions, track reviewer decisions, and keep applicants informed.',
+      'Engineering and QA teams needed faster crash telemetry queries, bug fixes across core dashboard modules, and a browser-based screen recorder to capture visual bug reports directly from web apps.',
     technicalSolution:
-      'Architected a Laravel and MySQL application featuring structured registration workflows, role-based approval stages, and automated status notifications.',
+      'Built new feature modules in CodeIgniter 3 and PHP, optimized slow MySQL queries with stored procedures, resolved production bugs, and engineered the Screen Recorder with Bug Reports Google Chrome Extension.',
     contribution:
-      'Designed the relational database schema, built registration & approval workflows, and integrated queued notifications.',
-    technologies: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Queue Jobs', 'JavaScript'],
+      'Created new telemetry modules, boosted query execution speed via MySQL stored procedures, fixed critical platform bugs, and built the published Chrome Extension.',
+    technologies: [
+      'CodeIgniter 3',
+      'PHP',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Bootstrap',
+      'jQuery',
+      'MySQL',
+      'Stored Procedures',
+    ],
     keyFeatures: [
-      'Structured artist onboarding & portfolio registration flow',
-      'Multi-step reviewer approval system with audit history',
-      'Automated applicant status notifications',
+      'Built new platform modules & resolved core production bugs',
+      'Accelerated analytics and crash lookups using MySQL stored procedures',
+      'Developed Screen Recorder with Bug Reports Chrome Extension on Chrome Web Store',
     ],
-    endpointHint: 'PATCH /api/applications/{id}',
-  },
-  {
-    id: 'theatre-booking',
-    index: '02',
-    name: 'Theatre Booking Platform',
-    category: 'Laravel • Capacity & Waiting List Engine',
-    browserUrl: 'theatre-booking.internal/showtimes',
-    image:
-      'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=80',
-    uiModuleLabel: 'Seat & Waitlist Engine',
-    uiModuleMetrics: [
-      { label: 'Concurrency', value: 'Locked Capacity' },
-      { label: 'Fallback', value: 'Auto Waitlist' },
-    ],
-    businessProblem:
-      'Venues required strict capacity control during concurrent ticket bookings, automatic waitlist enrollment for sold-out shows, and timely patron updates.',
-    technicalSolution:
-      'Built transactional seat capacity locking in Laravel and MySQL with automatic waiting-list queuing and queued booking/promotion notifications.',
-    contribution:
-      'Implemented capacity management transactions, waiting-list promotion logic, and asynchronous notification dispatch.',
-    technologies: ['Laravel', 'PHP', 'MySQL', 'DB Transactions', 'Queue Workers', 'JavaScript'],
-    keyFeatures: [
-      'Transactional seat capacity enforcement',
-      'Automated waiting-list enrollment & promotion',
-      'Instant booking & waitlist notification delivery',
-    ],
-    endpointHint: 'POST /api/showtimes/{id}/book',
-  },
-  {
-    id: 'rmt',
-    index: '03',
-    name: 'Reserve My Table (RMT)',
-    category: 'Laravel 10 • Australian Hospitality Booking',
-    browserUrl: 'reservemytable.au/venues',
-    image:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    uiModuleLabel: 'Multi-Venue Engine',
-    uiModuleMetrics: [
-      { label: 'Notifications', value: 'Queue Workers' },
-      { label: 'Frontend', value: 'WordPress + API' },
-    ],
-    businessProblem:
-      'Australian restaurant operators needed real-time table reservations across multiple venues with automated customer reminders that would not slow checkout.',
-    technicalSolution:
-      'Delivered a Laravel 10 booking backend with conflict-free slot checks, WordPress REST API integration, and async Queue workers for SMS/email alerts.',
-    contribution:
-      'Engineered multi-venue table availability, implemented Laravel Queue reminder jobs, and connected WordPress frontend views.',
-    technologies: ['Laravel 10', 'MySQL', 'Queue Workers', 'WordPress API', 'Bootstrap', 'REST APIs'],
-    keyFeatures: [
-      'Real-time multi-restaurant table availability',
-      'Asynchronous Laravel Queue SMS & email reminders',
-      'WordPress frontend synced with Laravel REST APIs',
-    ],
-    endpointHint: 'POST /api/v1/reservations',
+    endpointHint: 'CALL sp_fetch_bug_telemetry()',
   },
   {
     id: 'tnca',
-    index: '04',
+    index: '02',
     name: 'Tamil Nadu Cricket Association (TNCA)',
-    category: 'CodeIgniter 4 • Enterprise Legacy Migration',
-    browserUrl: 'tnca-platform.internal/camps',
+    category: 'CodeIgniter 4 • Booking, Camps & Migration',
+    stackGroup: 'CodeIgniter',
+    featured: true,
+    browserUrl: '15.207.253.45/tncaodms/public',
+    liveUrl: 'http://15.207.253.45/tncaodms/public/',
     image:
       'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80',
-    uiModuleLabel: 'Sports Administration',
+    uiModuleLabel: 'Slots & Camp Management',
     uiModuleMetrics: [
       { label: 'Upgrade', value: 'CI 1 -> CI 4' },
       { label: 'Database', value: 'MySQL Stored Procs' },
     ],
     businessProblem:
-      'Legacy CodeIgniter 1 sports administration modules faced slow query times during player slot booking, camp scheduling, and analytical reporting.',
+      'The association relied on legacy CodeIgniter 1 and Angular code that slowed down calendar slot booking, admin status updates, and multi-session coaching camp coordination.',
     technicalSolution:
-      'Upgraded the platform to CodeIgniter 4 on PHP 8.x, moved heavy lookups into MySQL stored procedures, and built automated PDF/Excel report exports.',
+      'Converted the platform from CodeIgniter 1 to CodeIgniter 4 and removed legacy Angular code, delivering calendar slot bookings with automated emails and a multi-session camp allocation module backed by MySQL stored procedures.',
     contribution:
-      'Led CodeIgniter 1-to-4 migration, authored MySQL stored procedures, and delivered slot booking, camp ops, and reporting modules.',
-    technologies: ['CodeIgniter 4', 'PHP 8.x', 'MySQL Stored Procedures', 'JavaScript', 'PDF/Excel Engine'],
-    keyFeatures: [
-      'Full platform migration from CodeIgniter 1 to CodeIgniter 4',
-      'Player slot booking & coaching camp administration',
-      'Automated PDF & Excel operational reporting',
+      'Led the CI 1-to-CI 4 migration, removed Angular dependencies, and built the calendar booking, email notification, and camp session allocation modules.',
+    technologies: [
+      'CodeIgniter 4',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Bootstrap',
+      'jQuery',
+      'MySQL',
+      'Stored Procedures',
     ],
-    endpointHint: 'CALL sp_assign_player_slot()',
+    keyFeatures: [
+      'Calendar slot booking with admin status updates & automated user email alerts',
+      'Camp module to allocate players/officials and manage net practice & bowling sessions',
+      'Full migration from CodeIgniter 1 to CodeIgniter 4 with Angular code removed',
+    ],
+    endpointHint: 'CALL sp_manage_camp_slots()',
   },
   {
-    id: 'shopify',
+    id: 'rmt',
+    index: '03',
+    name: 'Reserve My Table (RMT)',
+    category: 'Laravel & WordPress • Restaurant Seat Booking',
+    stackGroup: 'Laravel',
+    featured: true,
+    browserUrl: 'www.reservemytable.com.au',
+    liveUrl: 'https://www.reservemytable.com.au/',
+    image: '/screenshots/reservemytable.png',
+    screenshots: [
+      {
+        label: 'Live Website',
+        image: '/screenshots/reservemytable.png',
+        sourceUrl: 'https://www.reservemytable.com.au/',
+      },
+    ],
+    uiModuleLabel: 'Seat Reservation Engine',
+    uiModuleMetrics: [
+      { label: 'Backend', value: 'Laravel + MySQL' },
+      { label: 'Frontend', value: 'WordPress' },
+    ],
+    businessProblem:
+      'Hospitality venues needed a smoother customer-facing reservation flow so diners could reliably book seats online across partner restaurants.',
+    technicalSolution:
+      'Updated core reservation modules and online seat-booking workflows across the Laravel backend, MySQL database, and WordPress storefront integration.',
+    contribution:
+      'Updated the reservation module and customer booking workflow enabling real-time online seat reservations through ReserveMyTable.',
+    technologies: ['Laravel', 'WordPress', 'HTML5', 'MySQL', 'PHP', 'REST APIs'],
+    keyFeatures: [
+      'Customer online seat reservation flow across partner restaurants',
+      'Updated Laravel booking module synced with WordPress views',
+      'Conflict-free table and time-slot validation in MySQL',
+    ],
+    endpointHint: 'POST /api/reservations/book',
+  },
+  {
+    id: 'nomadwear',
+    index: '04',
+    name: 'NomadWear',
+    category: 'Laravel & n8n • Fashion Delivery & Pricing',
+    stackGroup: 'Laravel',
+    featured: true,
+    browserUrl: 'nomadwear.ae',
+    liveUrl: 'https://nomadwear.ae/',
+    image: '/screenshots/nomadwear.png',
+    screenshots: [
+      {
+        label: 'Live Storefront',
+        image: '/screenshots/nomadwear.png',
+        sourceUrl: 'https://nomadwear.ae/',
+      },
+    ],
+    uiModuleLabel: 'Delivery & n8n Automation',
+    uiModuleMetrics: [
+      { label: 'Pricing', value: 'COD / Prepaid' },
+      { label: 'Workflows', value: 'n8n + WhatsApp' },
+    ],
+    businessProblem:
+      'Same-day fashion delivery operations required formal brand-to-Nomad legal agreements, flexible COD/prepaid delivery pricing, and automated customer address and OTP verification.',
+    technicalSolution:
+      'Built Laravel legal agreement and dynamic delivery pricing modules alongside refreshed UI designs and n8n automations for email address updates and WhatsApp verification codes.',
+    contribution:
+      'Developed the Brand Agreement and dynamic COD/Prepaid pricing modules, updated designs, and engineered n8n workflows for email & WhatsApp verification.',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'n8n', 'WhatsApp API', 'Email Workflows'],
+    keyFeatures: [
+      'Brand & Nomad legal agreement management module',
+      'Dynamic delivery pricing engine for COD and prepaid orders',
+      'n8n automation for email address updates & WhatsApp verification codes',
+    ],
+    endpointHint: 'POST /webhooks/n8n/whatsapp-otp',
+  },
+  {
+    id: 'yallaexplore',
     index: '05',
-    name: 'Shopify Storefront Development',
-    category: 'Shopify Liquid • Product Catalog & Webhooks',
-    browserUrl: 'shopify-build.store/collections',
-    image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-    uiModuleLabel: 'Custom Commerce UI',
+    name: 'YallaExplore',
+    category: 'Laravel & AI • Conversational Trip Planner',
+    stackGroup: 'Laravel',
+    featured: true,
+    browserUrl: 'yallaexplore.com',
+    liveUrl: 'http://yallaexplore.com/',
+    image: '/screenshots/yallaexplore.png',
+    screenshots: [
+      {
+        label: 'Live AI Trip Planner',
+        image: '/screenshots/yallaexplore.png',
+        sourceUrl: 'http://yallaexplore.com/',
+      },
+    ],
+    uiModuleLabel: 'AI Itinerary Engine',
     uiModuleMetrics: [
-      { label: 'Templating', value: 'Shopify Liquid' },
-      { label: 'Sync', value: 'Admin Webhooks' },
+      { label: 'Core', value: 'Laravel + MySQL' },
+      { label: 'AI Flow', value: 'Chat Q&A' },
     ],
     businessProblem:
-      'Merchants needed customizable product catalog layouts, dynamic filtering, fast Ajax cart drawers, and external warehouse stock sync without app bloat.',
+      'Travelers wanted personalized, day-by-day trip itineraries generated automatically from quick preferences or interactive conversations rather than static travel packages.',
     technicalSolution:
-      'Built schema-driven Shopify Liquid sections, ES6 JavaScript product filtering & slide-out Ajax cart, and Shopify Admin API warehouse webhooks.',
+      'Integrated AI trip generation pipelines in Laravel and MySQL supporting both selection-based trip creation and interactive AI Q&A chat that compiles custom itineraries.',
     contribution:
-      'Crafted custom Liquid sections and product catalog templates, built Ajax cart UX, and wired webhook inventory sync.',
-    technologies: ['Shopify', 'Liquid', 'JavaScript (ES6)', 'CSS3 / SCSS', 'Shopify Admin API'],
+      'Implemented AI integration for preference-based trip generation and built the conversational Q&A itinerary builder.',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'AI APIs', 'JavaScript'],
     keyFeatures: [
-      'Modular schema-driven Liquid landing & catalog sections',
-      'Dynamic product filtering & Ajax slide-out cart drawer',
-      'Automated warehouse inventory sync via webhooks',
+      'AI trip generation driven by user destination, date, and traveler selections',
+      'Interactive Q&A AI chat that builds tailored itineraries from answers',
+      'Persisted trip plans and user itinerary management in MySQL',
     ],
-    endpointHint: 'POST /cart/add.js',
-  },
-  {
-    id: 'shakebug',
-    index: '06',
-    name: 'Shakebug SDK & Chrome Extension',
-    category: 'PHP / CodeIgniter 3 • OAuth & Telemetry',
-    browserUrl: 'shakebug.io/telemetry',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    uiModuleLabel: 'Crash Telemetry Hub',
-    uiModuleMetrics: [
-      { label: 'Auth', value: 'OAuth 2.0' },
-      { label: 'Sync', value: 'Jira / Slack / Monday' },
-    ],
-    businessProblem:
-      'QA and engineering teams needed instant crash diagnostics, visual browser bug capture, and automated synchronization with external issue trackers.',
-    technicalSolution:
-      'Maintained the CodeIgniter 3 / Core PHP telemetry API with MySQL stored procedures, built a Chrome Extension reporter, and wired OAuth 2.0 webhooks.',
-    contribution:
-      'Developed bug & crash capture modules, built the Chrome Extension web reporter, and integrated Jira, Slack & Monday.com.',
-    technologies: ['CodeIgniter 3', 'Core PHP', 'OAuth 2.0', 'MySQL Stored Procedures', 'Chrome Extension API'],
-    keyFeatures: [
-      'Real-time mobile & web crash telemetry capture',
-      'Chrome Extension screenshot annotation & bug filing',
-      'Bidirectional OAuth 2.0 sync with Jira, Slack & Monday.com',
-    ],
-    endpointHint: 'POST /webhooks/jira-sync',
-    githubUrl: 'https://github.com/Venom1379',
+    endpointHint: 'POST /api/ai/generate-itinerary',
   },
   {
     id: 'eroster',
-    index: '07',
+    index: '06',
     name: 'Eroster Workforce Platform',
-    category: 'React.js & Node.js • Facial Biometrics',
-    browserUrl: 'eroster.internal/shifts',
-    image:
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+    category: 'React & Node.js • Facial Attendance & Shifts',
+    stackGroup: 'React / Node',
+    featured: true,
+    browserUrl: 'eroster.com.au',
+    liveUrl: 'https://eroster.com.au/',
+    image: '/screenshots/eroster.png',
+    screenshots: [
+      {
+        label: 'Live Platform',
+        image: '/screenshots/eroster.png',
+        sourceUrl: 'https://eroster.com.au/',
+      },
+    ],
     uiModuleLabel: 'Biometric Rostering',
     uiModuleMetrics: [
-      { label: 'Frontend', value: 'React.js' },
-      { label: 'Backend', value: 'Node.js & MySQL' },
+      { label: 'Stack', value: 'React + Node.js' },
+      { label: 'Auth', value: 'Face Verify' },
     ],
     businessProblem:
-      'Shift-based workplaces needed contactless attendance verification paired with interactive shift assignment and payroll timesheet exports.',
+      'Shift-driven businesses needed a single rostering system built from scratch with verifiable worker time-in tracking to prevent buddy punching.',
     technicalSolution:
-      'Created a React.js scheduling interface powered by a Node.js/Express REST API, facial recognition clock-in verification, and an indexed MySQL schema.',
+      'Engineered a full-stack React, Node.js, and MySQL rostering application from scratch featuring shift scheduling, facial verification, and a worker time-in attendance module.',
     contribution:
-      'Built Express REST endpoints, integrated facial recognition auth APIs, and developed React shift management views.',
-    technologies: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Facial Recognition API', 'REST APIs'],
+      'Built the roster application from the ground up including React scheduling views, Node.js APIs, facial verification, and time-in tracking.',
+    technologies: ['React.js', 'Node.js', 'MySQL', 'Facial Verification', 'REST APIs'],
     keyFeatures: [
-      'Touchless facial recognition attendance verification',
-      'Interactive shift scheduling & leave approval views',
-      'Multi-tier permissions & payroll attendance exports',
+      'End-to-end workforce rostering platform built from scratch',
+      'Facial verification integrated with worker time-in attendance module',
+      'Real-time shift tracking backed by Node.js and MySQL',
     ],
-    endpointHint: 'POST /api/attendance/verify',
+    endpointHint: 'POST /api/attendance/time-in',
+  },
+  {
+    id: 'peoplo',
+    index: '07',
+    name: 'Peoplo',
+    category: 'Laravel, React & WordPress • PM & Marketing',
+    stackGroup: 'Laravel',
+    browserUrl: 'peoplo.io',
+    liveUrl: 'http://peoplo.io/',
+    image: '/screenshots/peoplo.png',
+    screenshots: [
+      {
+        label: 'Marketing Homepage',
+        image: '/screenshots/peoplo.png',
+        sourceUrl: 'http://peoplo.io/',
+      },
+      {
+        label: 'Pricing & Modules',
+        image: '/screenshots/peoplo-pricing.png',
+        sourceUrl: 'https://peoplo.io/pricing',
+      },
+    ],
+    uiModuleLabel: 'Tasks & Marketing Speed',
+    uiModuleMetrics: [
+      { label: 'Modules', value: 'Tasks & Milestones' },
+      { label: 'Optimization', value: 'Page Speed' },
+    ],
+    businessProblem:
+      'Peoplo needed structured project task and milestone management modules inside its product alongside a fast, redesigned marketing presence.',
+    technicalSolution:
+      'Built project task and milestone modules across Laravel, React, and MySQL while designing, maintaining, and speed-optimizing the WordPress marketing site.',
+    contribution:
+      'Developed project task/milestone modules, created the Peoplo marketing site design, maintained production, and improved marketing page speed.',
+    technologies: ['Laravel', 'WordPress', 'React.js', 'MySQL', 'Page Speed Optimization'],
+    keyFeatures: [
+      'Project management modules for tasks and milestone tracking',
+      'Custom Peoplo marketing website design and ongoing maintenance',
+      'Marketing site page speed and asset performance optimization',
+    ],
+    endpointHint: 'POST /api/projects/{id}/milestones',
+  },
+  {
+    id: 'tgdtculture',
+    index: '08',
+    name: 'TGDT Culture (Telangana Artist Portal)',
+    category: 'Laravel • Government Artist Registration',
+    stackGroup: 'Laravel',
+    browserUrl: 'tgdtculture.com',
+    liveUrl: 'https://tgdtculture.com/',
+    image: '/screenshots/tgdtculture.png',
+    screenshots: [
+      {
+        label: 'Live Government Portal',
+        image: '/screenshots/tgdtculture.png',
+        sourceUrl: 'https://tgdtculture.com/',
+      },
+    ],
+    uiModuleLabel: 'Artist Onboarding Portal',
+    uiModuleMetrics: [
+      { label: 'Build', value: 'From Scratch' },
+      { label: 'Stack', value: 'Laravel + MySQL' },
+    ],
+    businessProblem:
+      'Cultural administrators needed a dedicated digital portal for Telangana artists to register online, submit artform details, and participate in official cultural events.',
+    technicalSolution:
+      'Built the complete Laravel and MySQL registration portal from scratch with artist onboarding forms, artform categorization, and event participant management.',
+    contribution:
+      'Architected and built the entire website from scratch for Telangana artist registration and event participation.',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
+    keyFeatures: [
+      'Complete Telangana artist registration portal built from scratch',
+      'Event participant onboarding and artform classification',
+      'Admin verification and structured MySQL records',
+    ],
+    endpointHint: 'POST /api/artists/register',
+  },
+  {
+    id: 'ravindrabharathi',
+    index: '09',
+    name: 'Ravindrabharathi Auditorium',
+    category: 'Laravel • Event Slot Booking & Reporting',
+    stackGroup: 'Laravel',
+    browserUrl: 'ravindrabharathi.online',
+    liveUrl: 'https://ravindrabharathi.online/',
+    image:
+      'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=80',
+    uiModuleLabel: 'Venue Slot & Payments',
+    uiModuleMetrics: [
+      { label: 'Build', value: 'From Scratch' },
+      { label: 'Payments', value: 'Manual Verify' },
+    ],
+    businessProblem:
+      'Event organizers and venue admins needed an online portal to book auditorium event slots, monitor approval statuses, reconcile manual payments, and export reports.',
+    technicalSolution:
+      'Built the complete Laravel booking platform from scratch featuring event slot scheduling, real-time status tracking, manual payment workflows, and reporting tools.',
+    contribution:
+      'Built the entire website from scratch covering slot booking, status tracking, manual payment verification, and operational reports.',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'Reports'],
+    keyFeatures: [
+      'End-to-end event slot booking and availability calendar',
+      'Live booking status tracking for organizers and admins',
+      'Manual payment verification workflow and downloadable reports',
+    ],
+    endpointHint: 'POST /api/events/slots/book',
+  },
+  {
+    id: 'clickbidtravel',
+    index: '10',
+    name: 'ClickBidTravel',
+    category: 'Core PHP • Vacation Rental Marketplace',
+    stackGroup: 'Core PHP',
+    browserUrl: 'clickbidtravel.com',
+    liveUrl: 'http://clickbidtravel.com/',
+    image: '/screenshots/clickbidtravel.png',
+    screenshots: [
+      {
+        label: 'Live Marketplace',
+        image: '/screenshots/clickbidtravel.png',
+        sourceUrl: 'http://clickbidtravel.com/',
+      },
+    ],
+    uiModuleLabel: 'Maps, Check-in & Payouts',
+    uiModuleMetrics: [
+      { label: 'Roles', value: 'Owner / Guest / Admin' },
+      { label: 'Stack', value: 'Core PHP' },
+    ],
+    businessProblem:
+      'A vacation rental marketplace needed redesigned pages, map-based discovery, and unified reservation, check-in, and payout workflows for property owners, guests, and admins.',
+    technicalSolution:
+      'Designed new frontend pages in Core PHP, integrated interactive location maps, and built reservation, check-in, and payout management flows across all three user roles.',
+    contribution:
+      'Created new design pages, integrated interactive maps, and built reservation, check-in, and payout features for owners, guests, and admins.',
+    technologies: ['Core PHP', 'MySQL', 'JavaScript', 'Maps API', 'HTML5', 'CSS3'],
+    keyFeatures: [
+      'New marketplace UI pages with interactive property map integration',
+      'Complete reservation and guest check-in workflow',
+      'Role-based payout management for property owners and admins',
+    ],
+    endpointHint: 'POST /reservations/checkin.php',
+  },
+  {
+    id: 'vdac',
+    index: '11',
+    name: 'VDAC — Vietnam Digital Arrival Card',
+    category: 'React & Core PHP • Travel Arrival Portal',
+    stackGroup: 'React / Node',
+    browserUrl: 'vdac-portal-frontend.vercel.app',
+    liveUrl: 'https://vdac-portal-frontend.vercel.app/',
+    image: '/screenshots/vdac.png',
+    screenshots: [
+      {
+        label: 'Live Arrival Form Portal',
+        image: '/screenshots/vdac.png',
+        sourceUrl: 'https://vdac-portal-frontend.vercel.app/',
+      },
+    ],
+    uiModuleLabel: 'Travel Declaration UI',
+    uiModuleMetrics: [
+      { label: 'Frontend', value: 'React.js' },
+      { label: 'Backend', value: 'Core PHP + MySQL' },
+    ],
+    businessProblem:
+      'International travelers arriving in Vietnam needed a fast, guided digital arrival form to submit personal and travel details before immigration.',
+    technicalSolution:
+      'Created a multi-step React travel declaration portal from scratch backed by Core PHP APIs and MySQL storage for structured arrival submissions.',
+    contribution:
+      'Built the full travel arrival card website from scratch using React, Core PHP, and MySQL.',
+    technologies: ['React.js', 'Core PHP', 'MySQL', 'REST APIs', 'Form Validation'],
+    keyFeatures: [
+      'Guided multi-step digital arrival card form built from scratch',
+      'Strict field validation for passport, phone, and traveler metadata',
+      'Core PHP & MySQL backend storing verified arrival submissions',
+    ],
+    endpointHint: 'POST /api/arrival-card/submit.php',
+  },
+  {
+    id: 'pccvisas',
+    index: '12',
+    name: 'PCCVisas',
+    category: 'Laravel • Visa Portal & Dynamic SEO',
+    stackGroup: 'Laravel',
+    browserUrl: 'www.pccvisas.com',
+    liveUrl: 'https://www.pccvisas.com/',
+    image: '/screenshots/pccvisas.png',
+    screenshots: [
+      {
+        label: 'Live Website',
+        image: '/screenshots/pccvisas.png',
+        sourceUrl: 'https://www.pccvisas.com/',
+      },
+    ],
+    uiModuleLabel: 'Dynamic SEO & Content',
+    uiModuleMetrics: [
+      { label: 'Framework', value: 'Laravel + MySQL' },
+      { label: 'SEO', value: 'Dynamic Meta' },
+    ],
+    businessProblem:
+      'The visa consultancy portal needed a modernized UI, updated service content, and database-driven SEO meta titles and descriptions across every country and service page.',
+    technicalSolution:
+      'Refreshed the Laravel and Bootstrap templates, updated site content, and implemented dynamic meta tag and description rendering backed by MySQL.',
+    contribution:
+      'Updated the Laravel UI design and content and made meta titles and descriptions dynamic across the entire platform.',
+    technologies: ['Laravel', 'MySQL', 'HTML5', 'Bootstrap', 'JavaScript'],
+    keyFeatures: [
+      'Redesigned responsive visa service & country search pages',
+      'Dynamic database-driven meta titles and SEO descriptions across all routes',
+      'CMS-managed visa checklists and news updates in MySQL',
+    ],
+    endpointHint: 'GET /visas/{country} -> Dynamic Meta',
+  },
+  {
+    id: 'beautifulschools',
+    index: '13',
+    name: 'Beautiful Schools UK',
+    category: 'WordPress • Upgrades, CPT Blocks & Validation',
+    stackGroup: 'WordPress',
+    browserUrl: 'beautifulschools.co.uk',
+    liveUrl: 'http://beautifulschools.co.uk/',
+    image: '/screenshots/beautifulschools.png',
+    screenshots: [
+      {
+        label: 'Live Venue Directory',
+        image: '/screenshots/beautifulschools.png',
+        sourceUrl: 'http://beautifulschools.co.uk/',
+      },
+    ],
+    uiModuleLabel: 'CPT Blocks & Upgrades',
+    uiModuleMetrics: [
+      { label: 'Platform', value: 'PHP & MySQL Upgrade' },
+      { label: 'Editor', value: 'Custom CPT Blocks' },
+    ],
+    businessProblem:
+      'The UK venue directory ran on outdated PHP/MySQL versions and lacked structured Custom Post Type Gutenberg blocks and enquiry input validations.',
+    technicalSolution:
+      'Upgraded the WordPress environment to modern PHP and MySQL versions, developed custom WordPress blocks tailored for CPTs, and added client/server validations.',
+    contribution:
+      'Upgraded PHP & MySQL versions, built custom WordPress CPT blocks, and implemented strict form and listing validations.',
+    technologies: ['WordPress', 'PHP', 'MySQL', 'Custom Post Types', 'Gutenberg Blocks'],
+    keyFeatures: [
+      'Safe PHP & MySQL server version upgrade for WordPress production',
+      'Custom WordPress blocks built specifically for school venue CPTs',
+      'Enhanced enquiry and listing validation rules',
+    ],
+    endpointHint: 'register_block_type( "bs/school-cpt" )',
+  },
+  {
+    id: 'careplus',
+    index: '14',
+    name: 'CarePlus Services',
+    category: 'WordPress • Full Custom Website',
+    stackGroup: 'WordPress',
+    browserUrl: 'careplusservices.in',
+    liveUrl: 'https://careplusservices.in/',
+    image:
+      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
+    uiModuleLabel: 'Scratch WordPress Build',
+    uiModuleMetrics: [
+      { label: 'Build', value: 'From Scratch' },
+      { label: 'CMS', value: 'WordPress + MySQL' },
+    ],
+    businessProblem:
+      'CarePlus Services needed a complete, trustworthy web presence built from scratch to showcase healthcare and support offerings and capture client enquiries.',
+    technicalSolution:
+      'Designed and developed the entire responsive WordPress and MySQL website from scratch with structured service pages and contact workflows.',
+    contribution:
+      'Built the entire website from scratch on WordPress and MySQL.',
+    technologies: ['WordPress', 'MySQL', 'PHP', 'HTML5', 'CSS3'],
+    keyFeatures: [
+      'Complete custom WordPress website built from scratch',
+      'Responsive service presentation & enquiry capture',
+      'Structured MySQL content architecture',
+    ],
+    endpointHint: 'wp-json/wp/v2/pages',
+  },
+  {
+    id: 'doshcapital',
+    index: '15',
+    name: 'Dosh Capital',
+    category: 'WordPress • UI Design, Responsive & Speed',
+    stackGroup: 'WordPress',
+    browserUrl: 'doshcapital.com.au',
+    liveUrl: 'http://doshcapital.com.au/',
+    image:
+      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+    uiModuleLabel: 'Responsive & Speed Tuning',
+    uiModuleMetrics: [
+      { label: 'Design', value: 'Page Redesign' },
+      { label: 'Metrics', value: 'Mobile + Speed' },
+    ],
+    businessProblem:
+      'Australian financial services pages needed modern page layouts, consistent mobile responsiveness, and faster load times.',
+    technicalSolution:
+      'Created and updated WordPress page designs, resolved responsive layout breakpoints across devices, and optimized assets and caching for speed.',
+    contribution:
+      'Designed new pages, updated existing UI, fixed mobile responsiveness, and improved overall WordPress page load speed.',
+    technologies: ['WordPress', 'MySQL', 'CSS3', 'Responsive Design', 'Speed Optimization'],
+    keyFeatures: [
+      'New landing page designs and updated brand layouts',
+      'Cross-device responsive breakpoint polish',
+      'Asset minification and page speed optimization',
+    ],
+    endpointHint: 'Core Web Vitals Optimization',
+  },
+  {
+    id: 'regrowhaircentre',
+    index: '16',
+    name: 'Regrow Hair Centre',
+    category: 'Shopify • Speed, Navigation & Storefront UI',
+    stackGroup: 'Shopify',
+    browserUrl: 'shop.regrowhaircentre.com',
+    liveUrl: 'https://shop.regrowhaircentre.com/',
+    image: '/screenshots/regrowhaircentre.png',
+    screenshots: [
+      {
+        label: 'Live Shopify Store',
+        image: '/screenshots/regrowhaircentre.png',
+        sourceUrl: 'https://shop.regrowhaircentre.com/',
+      },
+    ],
+    uiModuleLabel: 'Shopify Speed & UX',
+    uiModuleMetrics: [
+      { label: 'Platform', value: 'Shopify Liquid' },
+      { label: 'Focus', value: 'Speed & Menus' },
+    ],
+    businessProblem:
+      'The clinical haircare Shopify store needed faster page load speeds, cleaner mega-menu/subscription UX, and visual storefront refinements.',
+    technicalSolution:
+      'Optimized Liquid templates, script loading, and images for storefront speed while enhancing navigation menus, subscription flows, and theme styling.',
+    contribution:
+      'Improved Shopify page load speed and delivered custom menu, subscription, and storefront UI enhancements.',
+    technologies: ['Shopify', 'Liquid', 'JavaScript', 'CSS3', 'Page Speed Optimization'],
+    keyFeatures: [
+      'Shopify storefront speed and render-blocking asset optimization',
+      'Custom navigation menu and subscription section refinements',
+      'Responsive e-commerce UI enhancements',
+    ],
+    endpointHint: 'GET /collections/best-sellers',
+  },
+  {
+    id: 'naturcontact',
+    index: '17',
+    name: 'NaturContact Barefoot Shoes',
+    category: 'Shopify • Product Filtering & Design',
+    stackGroup: 'Shopify',
+    browserUrl: 'naturcontact.com',
+    liveUrl: 'https://naturcontact.com/',
+    image: '/screenshots/naturcontact-catalog.png',
+    screenshots: [
+      {
+        label: 'Collection Filter View',
+        image: '/screenshots/naturcontact-catalog.png',
+        sourceUrl: 'https://naturcontact.com/collections/all',
+      },
+      {
+        label: 'Storefront Home',
+        image: '/screenshots/naturcontact.png',
+        sourceUrl: 'https://naturcontact.com/',
+      },
+    ],
+    uiModuleLabel: 'Catalog Filters & UI',
+    uiModuleMetrics: [
+      { label: 'Platform', value: 'Shopify Liquid' },
+      { label: 'Feature', value: 'Dynamic Filters' },
+    ],
+    businessProblem:
+      'Shoppers browsing 40+ barefoot footwear styles needed intuitive attribute filtering and cleaner storefront design across collection pages.',
+    technicalSolution:
+      'Implemented and refined Shopify collection filtering interactions and upgraded product grid and storefront design elements.',
+    contribution:
+      'Worked on Shopify collection filtering functionality and storefront UI design refinements.',
+    technologies: ['Shopify', 'Liquid', 'JavaScript', 'CSS3', 'Collection Filters'],
+    keyFeatures: [
+      'Dynamic Shopify collection filtering for footwear attributes',
+      'Enhanced product card & swatch presentation',
+      'Responsive storefront design polish',
+    ],
+    endpointHint: 'GET /collections/all?filter',
   },
 ];
 

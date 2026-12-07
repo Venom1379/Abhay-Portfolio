@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { ENT_PROFILE } from './pro2Data';
 
 interface Pro2NavbarProps {
@@ -10,7 +10,7 @@ interface Pro2NavbarProps {
 
 const LINKS = [
   { id: 'p2-overview', label: 'Overview' },
-  { id: 'p2-expertise', label: 'Expertise' },
+  { id: 'p2-expertise', label: 'Skills' },
   { id: 'p2-projects', label: 'Projects' },
   { id: 'p2-experience', label: 'Experience' },
   { id: 'p2-contact', label: 'Contact' },
@@ -53,10 +53,6 @@ export function Pro2Navbar({ activeSection, scrolled, onNavigate }: Pro2NavbarPr
           </ul>
 
           <div className="ent-nav-actions">
-            <a href="/resume.html" className="ent-btn ent-btn-outline ent-btn-sm ent-desktop-cta">
-              <FileText size={14} />
-              Download Resume
-            </a>
             <button
               type="button"
               className="ent-btn ent-btn-primary ent-btn-sm ent-desktop-cta"
@@ -89,20 +85,14 @@ export function Pro2Navbar({ activeSection, scrolled, onNavigate }: Pro2NavbarPr
                 {item.label}
               </button>
             ))}
-            <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
-              <a href="/resume.html" className="ent-btn ent-btn-outline ent-btn-sm" style={{ flex: 1 }}>
-                <FileText size={14} />
-                Resume
-              </a>
-              <button
-                type="button"
-                className="ent-btn ent-btn-primary ent-btn-sm"
-                style={{ flex: 1 }}
-                onClick={() => go('p2-contact')}
-              >
-                Contact Me
-              </button>
-            </div>
+            <button
+              type="button"
+              className="ent-btn ent-btn-primary ent-btn-sm"
+              style={{ marginTop: 6 }}
+              onClick={() => go('p2-contact')}
+            >
+              Contact Me
+            </button>
           </div>
         )}
       </div>

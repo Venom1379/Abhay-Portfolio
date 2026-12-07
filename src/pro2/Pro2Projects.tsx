@@ -1,14 +1,17 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Check, Github } from 'lucide-react';
+import { ArrowUpRight, Check, ExternalLink, LayoutGrid, Puzzle } from 'lucide-react';
 import { ENT_PROJECTS, type EnterpriseProject } from './pro2Data';
+import { navigateToPath } from '../utils/navigation';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface Pro2ProjectsProps {
   onSelectProject: (project: EnterpriseProject) => void;
 }
+
+const FEATURED_ENT_PROJECTS = ENT_PROJECTS.filter((p) => p.featured);
 
 export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -62,15 +65,41 @@ export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
   return (
     <section ref={sectionRef} id="p2-projects" className="ent-section ent-section-alt">
       <div className="ent-container">
-        <div className="ent-kicker">03 // Featured Projects</div>
-        <h2 className="ent-heading">Enterprise Applications &amp; Case Studies</h2>
-        <p className="ent-lead">
-          Verified software platforms engineered for reliability—covering business requirements,
-          technical implementation, and key responsibilities.
-        </p>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: 18,
+          }}
+        >
+          <div>
+            <div className="ent-kicker">03 // Projects I Worked On</div>
+            <h2 className="ent-heading">Production Projects &amp; Engineering Contributions</h2>
+            <p className="ent-lead">
+              Showing {FEATURED_ENT_PROJECTS.length} featured projects from {ENT_PROJECTS.length}{' '}
+              production applications I built and maintained—covering requirements, live
+              screenshots, and my technical contributions.
+            </p>
+          </div>
+
+          <a
+            href="/pro-2/projects"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToPath('/pro-2/projects');
+            }}
+            className="ent-btn ent-btn-primary"
+          >
+            <LayoutGrid size={15} />
+            View All {ENT_PROJECTS.length} Projects
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
 
         <div className="ent-projects-stack">
-          {ENT_PROJECTS.map((project, idx) => {
+          {FEATURED_ENT_PROJECTS.map((project, idx) => {
             const isAlt = idx % 2 === 1;
             return (
               <article
@@ -80,7 +109,15 @@ export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
                 <div className="ent-proj-visual">
                   <div className="ent-mockup">
                     <div className="ent-mockup-bar">
-                      <span>{project.urlLabel}</span>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ color: '#cbd5e1', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                      >
+                        <span>{project.urlLabel}</span>
+                        <ExternalLink size={11} />
+                      </a>
                       <span style={{ color: '#93c5fd', fontWeight: 600 }}>{project.index}</span>
                     </div>
                     <div className="ent-mockup-screen">
@@ -89,6 +126,7 @@ export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
                         alt={project.name}
                         loading="lazy"
                         className="ent-mockup-img"
+                        style={{ objectPosition: 'top center' }}
                       />
                     </div>
                   </div>
@@ -116,7 +154,7 @@ export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
                   </p>
 
                   <div className="ent-detail-box">
-                    <div className="ent-detail-label">Business Requirements</div>
+                    <div className="ent-detail-label">Project Context</div>
                     <p style={{ fontSize: 13.5, color: 'var(--ent-body)', lineHeight: 1.55 }}>
                       {project.businessRequirements}
                     </p>
@@ -147,19 +185,31 @@ export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
                       className="ent-btn ent-btn-primary ent-btn-sm"
                       onClick={() => onSelectProject(project)}
                     >
-                      View Case Study
+                      {project.screenshots && project.screenshots.length > 1
+                        ? `Project Details (${project.screenshots.length} Shots)`
+                        : 'Project Details'}
                       <ArrowUpRight size={14} />
                     </button>
 
-                    {project.githubUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ent-btn ent-btn-outline ent-btn-sm"
+                    >
+                      <ExternalLink size={14} />
+                      Live Site
+                    </a>
+
+                    {project.extensionUrl && (
                       <a
-                        href={project.githubUrl}
+                        href={project.extensionUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="ent-btn ent-btn-outline ent-btn-sm"
                       >
-                        <Github size={14} />
-                        GitHub
+                        <Puzzle size={14} />
+                        Extension
                       </a>
                     )}
                   </div>
@@ -167,6 +217,29 @@ export function Pro2Projects({ onSelectProject }: Pro2ProjectsProps) {
               </article>
             );
           })}
+        </div>
+
+        <div className="ent-more-banner">
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ent-blue)', letterSpacing: '0.06em' }}>
+              FULL ENTERPRISE ARCHIVE &bull; +{ENT_PROJECTS.length - FEATURED_ENT_PROJECTS.length} MORE PROJECTS
+            </div>
+            <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ent-navy)', marginTop: 4 }}>
+              Explore All {ENT_PROJECTS.length} Delivered Applications, Storefronts &amp; Portals
+            </h3>
+          </div>
+          <a
+            href="/pro-2/projects"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToPath('/pro-2/projects');
+            }}
+            className="ent-btn ent-btn-navy"
+          >
+            <LayoutGrid size={15} />
+            More Projects ({ENT_PROJECTS.length})
+            <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
     </section>

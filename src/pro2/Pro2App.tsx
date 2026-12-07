@@ -38,7 +38,7 @@ export function Pro2App() {
   }, []);
 
   useEffect(() => {
-    document.title = 'Abhay Patel — Web Developer | Backend Engineer';
+    document.title = 'Abhay Patel — Web Developer';
 
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

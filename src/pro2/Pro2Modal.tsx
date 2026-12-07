@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Check, Github, Mail, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, ExternalLink, Mail, Puzzle, X } from 'lucide-react';
 import type { EnterpriseProject } from './pro2Data';
 
 interface Pro2ModalProps {
@@ -9,6 +9,12 @@ interface Pro2ModalProps {
 }
 
 export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
+  const [activeShotIdx, setActiveShotIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveShotIdx(0);
+  }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -19,6 +25,12 @@ export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const shots =
+    project.screenshots && project.screenshots.length > 0
+      ? project.screenshots
+      : [{ label: 'Live Preview', image: project.image, sourceUrl: project.liveUrl }];
+  const currentShot = shots[Math.min(activeShotIdx, shots.length - 1)];
 
   return (
     <div
@@ -32,11 +44,25 @@ export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
     >
       <div className="ent-modal-dialog">
         <div className="ent-mockup-bar" style={{ padding: '11px 16px' }}>
-          <span>{project.urlLabel}</span>
+          <a
+            href={currentShot.sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              color: '#e2e8f0',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              textDecoration: 'none',
+            }}
+          >
+            <span>{currentShot.sourceUrl.replace(/^https?:\/\//, '')}</span>
+            <ExternalLink size={12} />
+          </a>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close case study"
+            aria-label="Close project details"
             style={{
               background: 'transparent',
               border: '1px solid rgba(255,255,255,0.25)',
@@ -52,13 +78,58 @@ export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
           </button>
         </div>
 
-        <div style={{ height: 240, overflow: 'hidden' }}>
+        <div style={{ height: 290, overflow: 'hidden', background: '#f8fafc' }}>
           <img
-            src={project.image}
-            alt={project.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            src={currentShot.image}
+            alt={`${project.name} — ${currentShot.label}`}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
           />
         </div>
+
+        {shots.length > 1 && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 8,
+              padding: '10px 28px',
+              background: 'var(--ent-surface)',
+              borderTop: '1px solid var(--ent-border)',
+              borderBottom: '1px solid var(--ent-border)',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {shots.map((shot, idx) => (
+                <button
+                  key={shot.label}
+                  type="button"
+                  onClick={() => setActiveShotIdx(idx)}
+                  className={`ent-shot-tab ${activeShotIdx === idx ? 'active' : ''}`}
+                >
+                  {shot.label}
+                </button>
+              ))}
+            </div>
+            <a
+              href={currentShot.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: 'var(--ent-blue)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+              }}
+            >
+              Open URL
+              <ExternalLink size={12} />
+            </a>
+          </div>
+        )}
 
         <div style={{ padding: '26px 28px 30px' }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ent-blue)', marginBottom: 4 }}>
@@ -72,7 +143,7 @@ export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
           </p>
 
           <div className="ent-detail-box">
-            <div className="ent-detail-label">Business Requirements</div>
+            <div className="ent-detail-label">Project Context</div>
             <p style={{ fontSize: 14, color: 'var(--ent-body)', lineHeight: 1.6 }}>
               {project.businessRequirements}
             </p>
@@ -86,7 +157,7 @@ export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
           </div>
 
           <div className="ent-detail-label" style={{ marginBottom: 8 }}>
-            My Responsibilities
+            My Role &amp; Responsibilities
           </div>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 18 }}>
             {project.responsibilities.map((item) => (
@@ -124,20 +195,29 @@ export function Pro2Modal({ project, onClose, onContact }: Pro2ModalProps) {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {project.githubUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="ent-btn ent-btn-primary ent-btn-sm"
+            >
+              <ExternalLink size={14} />
+              Visit Live Site
+            </a>
+            {project.extensionUrl && (
               <a
-                href={project.githubUrl}
+                href={project.extensionUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="ent-btn ent-btn-outline ent-btn-sm"
               >
-                <Github size={14} />
-                GitHub
+                <Puzzle size={14} />
+                Chrome Extension
               </a>
             )}
-            <button type="button" className="ent-btn ent-btn-primary ent-btn-sm" onClick={onContact}>
+            <button type="button" className="ent-btn ent-btn-navy ent-btn-sm" onClick={onContact}>
               <Mail size={14} />
-              Discuss This Project
+              Contact for Role
             </button>
             <button
               type="button"
