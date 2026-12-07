@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abhay Patel - Resume | Web Developer</title>
+  <title>Abhay Patel - Resume (With Portfolio Link) | Web Developer</title>
 
   <!-- Immediate Theme Initialization -->
   <script>
@@ -452,34 +452,6 @@
       margin-top: 1px;
     }
 
-    /* TECHNICAL HIGHLIGHTS */
-    .highlights-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .highlight-card {
-      background: #f9fafb;
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      padding: 5px 8px;
-    }
-
-    .highlight-title {
-      font-size: 10.4px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .highlight-sub {
-      font-size: 9.6px;
-      color: var(--text-muted);
-      margin-top: 1px;
-      line-height: 1.32;
-    }
-
     .header-portfolio-link {
       color: var(--secondary) !important;
       font-weight: 600 !important;
@@ -489,122 +461,90 @@
       text-decoration: underline !important;
     }
 
-    /* RIGHT COLUMN: SKILLS (Exact Zoe Thompson Enhancv Box Grid Style) */
-    .skills-category-group {
-      margin-bottom: 6px;
+    /* RIGHT COLUMN: SKILLS (Expanded Card Grid to Balance Column Height) */
+    .column-right .resume-section {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
 
-    .skills-category-group:last-child {
+    .skills-categories-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .skills-category-group {
       margin-bottom: 0;
     }
 
     .skills-category-title {
-      font-size: 9.5px;
+      font-size: 9.8px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.55px;
       color: var(--text-light);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .skills-grid-proper {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px 6px;
+      gap: 6px 7px;
     }
 
     .skill-box {
-      font-size: 10.2px;
-      font-weight: 700;
       color: #111827;
-      background: #ffffff;
-      border: 1px solid #111827;
-      padding: 3.5px 6.5px;
-      border-radius: 3px;
-      line-height: 1.2;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      border-left: 3px solid #111827;
+      padding: 6px 8px;
+      border-radius: 4px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       justify-content: center;
-      text-align: center;
-      min-height: 24px;
+      text-align: left;
+      min-height: 38px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       transition: all 0.15s ease;
     }
 
     .skill-box:hover {
       background: #f3f4f6;
+      border-left-color: var(--secondary);
+    }
+
+    .skill-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .skill-sub {
+      font-size: 8.6px;
+      font-weight: 500;
+      color: var(--text-light);
+      line-height: 1.2;
+      margin-top: 2px;
     }
 
     .skill-box.highlight {
       background: #eff6ff;
-      border-color: #2563eb;
+      border-color: #93c5fd;
+      border-left: 3px solid #2563eb;
+    }
+
+    .skill-box.highlight .skill-name {
       color: #1d4ed8;
       font-weight: 800;
     }
 
     .skill-box.full-width {
       grid-column: span 2;
-    }
-
-    /* RIGHT COLUMN: KEY ACHIEVEMENTS */
-    .achievement-item {
-      margin-bottom: 6px;
-      display: flex;
-      gap: 7px;
-      align-items: flex-start;
-    }
-
-    .achievement-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .achievement-icon {
-      margin-top: 2px;
-      color: var(--primary);
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-
-    .achievement-content {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .achievement-title {
-      font-size: 10.8px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .achievement-desc {
-      font-size: 10.2px;
-      color: var(--text-muted);
-      line-height: 1.32;
-      margin-top: 1px;
-    }
-
-    /* RIGHT COLUMN: CORE COMPETENCIES (Replaces Interests) */
-    .competency-item {
-      margin-bottom: 5px;
-    }
-
-    .competency-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .competency-title {
-      font-size: 10.6px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .competency-desc {
-      font-size: 10px;
-      color: var(--text-muted);
-      line-height: 1.28;
-      margin-top: 1px;
     }
 
     /* FOOTER (Subtle Enhancv Watermark Bar) */
@@ -663,10 +603,7 @@
       .header,
       .experience-item,
       .edu-item,
-      .achievement-item,
-      .section-title,
-      .highlight-card,
-      .competency-item {
+      .section-title {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -718,7 +655,7 @@
        ========================================================= -->
   <header class="action-bar no-print">
     <div class="action-left">
-      <span class="badge-status"><i class="fa-solid fa-circle"></i> A4 PDF Ready</span>
+      <span class="badge-status"><i class="fa-solid fa-circle"></i> With Portfolio Link</span>
       <span>Abhay Patel - Resume (2.5+ Years Exp)</span>
     </div>
     <div class="action-right">
@@ -726,10 +663,13 @@
         <i class="fa-solid fa-moon moon-icon"></i>
         <i class="fa-solid fa-sun sun-icon"></i>
       </button>
+      <a href="resume2.html" class="btn btn-secondary" title="Switch to Resume Without Links">
+        <i class="fa-solid fa-link-slash"></i> No-Link Version
+      </a>
       <a href="index.html" class="btn btn-secondary">
         <i class="fa-solid fa-arrow-left"></i> Portfolio
       </a>
-      <button onclick="downloadDirectPDF()" class="btn btn-secondary" title="Direct PDF Download via JS">
+      <button onclick="downloadDirectPDF(this)" class="btn btn-secondary" title="Direct PDF Download via JS">
         <i class="fa-solid fa-file-arrow-down"></i> Quick PDF
       </button>
       <button onclick="window.print()" class="btn btn-primary" title="Print or Save to PDF">
@@ -765,7 +705,7 @@
     <div class="resume-grid">
 
       <!-- =====================================================
-           LEFT COLUMN: Summary, Experience, Education, Technical Highlights
+           LEFT COLUMN: Summary, Experience, Education
            ===================================================== -->
       <section class="column-left">
 
@@ -865,135 +805,140 @@
           </div>
         </article>
 
-        <!-- TECHNICAL HIGHLIGHTS -->
-        <article class="resume-section">
-          <h2 class="section-title">TECHNICAL HIGHLIGHTS</h2>
-          <div class="highlights-grid">
-            <div class="highlight-card">
-              <div class="highlight-title">Bug Telemetry Platform (Shakebug)</div>
-              <div class="highlight-sub">SDK error telemetry, Chrome Extension capture, and bidirectional Jira/Slack webhook integrations.</div>
-            </div>
-            <div class="highlight-card">
-              <div class="highlight-title">Shopify Store Architecture</div>
-              <div class="highlight-sub">Custom Liquid themes, dynamic product filtering, cart drawer UX &amp; payment gateway integrations.</div>
-            </div>
-            <div class="highlight-card">
-              <div class="highlight-title">Event-Driven Automation (n8n &amp; AI)</div>
-              <div class="highlight-sub">Multi-app pipelines connecting CRM, databases, LLM APIs &amp; automated notification webhooks.</div>
-            </div>
-          </div>
-        </article>
-
       </section>
 
       <!-- =====================================================
-           RIGHT COLUMN: Skills, Key Achievements, Core Competencies
+           RIGHT COLUMN: Skills
            ===================================================== -->
       <section class="column-right">
 
-        <!-- SKILLS (Zoe Thompson Clean Box Grid Layout - Uniform Style) -->
+        <!-- SKILLS (Expanded Card Grid Layout) -->
         <article class="resume-section">
           <h2 class="section-title">SKILLS</h2>
 
-          <!-- Backend & Frameworks -->
-          <div class="skills-category-group">
-            <div class="skills-category-title">Backend &amp; Frameworks</div>
-            <div class="skills-grid-proper">
-              <div class="skill-box">Laravel</div>
-              <div class="skill-box">Node.js</div>
-              <div class="skill-box">CodeIgniter</div>
-              <div class="skill-box">PHP (OOP)</div>
+          <div class="skills-categories-wrap">
+            <!-- Backend & Frameworks -->
+            <div class="skills-category-group">
+              <div class="skills-category-title">Backend &amp; Frameworks</div>
+              <div class="skills-grid-proper">
+                <div class="skill-box">
+                  <span class="skill-name">Laravel</span>
+                  <span class="skill-sub">Queues, Eloquent &amp; MVC</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Node.js &amp; Express</span>
+                  <span class="skill-sub">Async Services &amp; APIs</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">CodeIgniter 3 &amp; 4</span>
+                  <span class="skill-sub">Migration &amp; Fast APIs</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">PHP (Core &amp; OOP)</span>
+                  <span class="skill-sub">Backend Logic &amp; MVC</span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <!-- Frontend & CMS -->
-          <div class="skills-category-group">
-            <div class="skills-category-title">Frontend &amp; CMS</div>
-            <div class="skills-grid-proper">
-              <div class="skill-box">React.js</div>
-              <div class="skill-box">Next.js</div>
-              <div class="skill-box">Shopify</div>
-              <div class="skill-box">WordPress</div>
+            <!-- Frontend & UI -->
+            <div class="skills-category-group">
+              <div class="skills-category-title">Frontend &amp; UI</div>
+              <div class="skills-grid-proper">
+                <div class="skill-box">
+                  <span class="skill-name">React.js</span>
+                  <span class="skill-sub">Components &amp; State</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Next.js</span>
+                  <span class="skill-sub">SSR &amp; App Router</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">JavaScript (ES6+)</span>
+                  <span class="skill-sub">Modern Scripting</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">HTML5, CSS3 &amp; Bootstrap</span>
+                  <span class="skill-sub">Responsive UI Design</span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <!-- Automation, AI & APIs -->
-          <div class="skills-category-group">
-            <div class="skills-category-title">Automation, AI &amp; APIs</div>
-            <div class="skills-grid-proper">
-              <div class="skill-box">n8n</div>
-              <div class="skill-box">AI Integration</div>
-              <div class="skill-box">Payment Gateway</div>
-              <div class="skill-box">RESTful APIs</div>
+            <!-- E-Commerce & CMS -->
+            <div class="skills-category-group">
+              <div class="skills-category-title">E-Commerce &amp; CMS</div>
+              <div class="skills-grid-proper">
+                <div class="skill-box">
+                  <span class="skill-name">Shopify</span>
+                  <span class="skill-sub">Liquid &amp; Admin API</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">WordPress</span>
+                  <span class="skill-sub">Custom Themes &amp; Plugins</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Payment Gateways</span>
+                  <span class="skill-sub">Stripe, Razorpay &amp; Webhooks</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Cart &amp; Checkout UX</span>
+                  <span class="skill-sub">Filtering &amp; Conversion</span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <!-- Databases & Server -->
-          <div class="skills-category-group">
-            <div class="skills-category-title">Databases &amp; Server Hosting</div>
-            <div class="skills-grid-proper">
-              <div class="skill-box">MySQL</div>
-              <div class="skill-box">MongoDB</div>
-              <div class="skill-box">Nginx / Apache</div>
-              <div class="skill-box">cPanel / hPanel</div>
+            <!-- Automation, AI & APIs -->
+            <div class="skills-category-group">
+              <div class="skills-category-title">Automation, AI &amp; APIs</div>
+              <div class="skills-grid-proper">
+                <div class="skill-box">
+                  <span class="skill-name">n8n Automation</span>
+                  <span class="skill-sub">Event &amp; Webhook Flows</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">AI Integration</span>
+                  <span class="skill-sub">LLM APIs &amp; Workflows</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">RESTful APIs</span>
+                  <span class="skill-sub">JSON ETL &amp; Integrations</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">OAuth 2.0 &amp; Webhooks</span>
+                  <span class="skill-sub">Secure Auth &amp; Sync</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
 
-        <!-- KEY ACHIEVEMENTS -->
-        <article class="resume-section">
-          <h2 class="section-title">KEY ACHIEVEMENTS</h2>
-
-          <div class="achievement-item">
-            <i class="fa-solid fa-circle-check achievement-icon"></i>
-            <div class="achievement-content">
-              <span class="achievement-title">Scalable RESTful API Architecture</span>
-              <p class="achievement-desc">Engineered secure RESTful endpoints with OAuth 2.0 and automated webhooks, enabling reliable cross-platform synchronization.</p>
+            <!-- Databases, Server & Tools -->
+            <div class="skills-category-group">
+              <div class="skills-category-title">Databases, Server &amp; Tools</div>
+              <div class="skills-grid-proper">
+                <div class="skill-box">
+                  <span class="skill-name">MySQL</span>
+                  <span class="skill-sub">Stored Procs &amp; Indexing</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">MongoDB (NoSQL)</span>
+                  <span class="skill-sub">Schemas &amp; Aggregations</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Nginx &amp; Apache</span>
+                  <span class="skill-sub">SSL, DNS &amp; Deployment</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">cPanel / hPanel</span>
+                  <span class="skill-sub">Server &amp; Hosting Setup</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Git &amp; GitHub / GitLab</span>
+                  <span class="skill-sub">Version Control &amp; CI/CD</span>
+                </div>
+                <div class="skill-box">
+                  <span class="skill-name">Postman &amp; Hoppscotch</span>
+                  <span class="skill-sub">API Testing &amp; Docs</span>
+                </div>
+              </div>
             </div>
-          </div>
-
-          <div class="achievement-item">
-            <i class="fa-solid fa-bolt achievement-icon"></i>
-            <div class="achievement-content">
-              <span class="achievement-title">Automated n8n &amp; AI Pipelines</span>
-              <p class="achievement-desc">Engineered automated event workflows and AI API integrations, saving 25+ hours of manual data sync monthly.</p>
-            </div>
-          </div>
-
-          <div class="achievement-item">
-            <i class="fa-solid fa-cart-shopping achievement-icon"></i>
-            <div class="achievement-content">
-              <span class="achievement-title">E-Commerce &amp; Payment Solutions</span>
-              <p class="achievement-desc">Constructed high-converting Shopify &amp; WordPress storefronts with tailored Liquid components and payment gateways.</p>
-            </div>
-          </div>
-
-          <div class="achievement-item">
-            <i class="fa-solid fa-database achievement-icon"></i>
-            <div class="achievement-content">
-              <span class="achievement-title">Database &amp; Server Efficiency</span>
-              <p class="achievement-desc">Optimized MySQL stored procedures and MongoDB collections, ensuring zero deadlocks and rapid cloud deployment.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- CORE COMPETENCIES -->
-        <article class="resume-section">
-          <h2 class="section-title">CORE COMPETENCIES</h2>
-
-          <div class="competency-item">
-            <div class="competency-title">Scalable Architecture &amp; Security</div>
-            <div class="competency-desc">Clean MVC/Microservices patterns, OAuth 2.0 authentication, webhooks, and asynchronous queue processing.</div>
-          </div>
-
-          <div class="competency-item">
-            <div class="competency-title">Server Deployment &amp; DevOps</div>
-            <div class="competency-desc">Hands-on configuration of Nginx, Apache, SSL, domain DNS, cPanel, and hPanel server environments.</div>
-          </div>
-
-          <div class="competency-item">
-            <div class="competency-title">API Testing &amp; Version Control</div>
-            <div class="competency-desc">Comprehensive endpoint testing using Postman/Hoppscotch and collaborative Git workflows (GitHub/GitLab).</div>
           </div>
         </article>
 
@@ -1022,29 +967,35 @@
     }
 
     // Direct PDF generator using html2pdf
-    function downloadDirectPDF() {
+    function downloadDirectPDF(triggerBtn) {
       const element = document.getElementById('resume-container');
       const opt = {
         margin: [6, 8, 6, 8], // top, left, bottom, right in mm
-        filename: 'Abhay_Patel_Resume.pdf',
+        filename: 'Abhay_Patel_Resume_With_Portfolio.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, letterRendering: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       // Show temporary loading indicator on button
-      const btn = event.currentTarget;
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
-      btn.disabled = true;
+      const btn = triggerBtn;
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+        btn.disabled = true;
+      }
 
       html2pdf().set(opt).from(element).save().then(() => {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
+        if (btn) {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
       }).catch(err => {
         console.error('PDF error:', err);
-        btn.innerHTML = originalText;
-        btn.disabled = false;
+        if (btn) {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
         // Fallback to window.print() if html2pdf fails
         window.print();
       });
