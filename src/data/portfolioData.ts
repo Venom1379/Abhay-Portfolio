@@ -81,7 +81,7 @@ export const PROFILE = {
     'PHP & Laravel',
     'CodeIgniter 3 & 4',
     'Node.js',
-    'React & Next.js',
+    'React.js',
     'MySQL & MongoDB',
     'REST APIs & OAuth 2.0',
     'Shopify & Liquid',
@@ -873,12 +873,12 @@ export const CAPABILITY_PILLARS: CapabilityPillar[] = [
     id: 'frontend',
     index: '02',
     title: 'Frontend & Commerce',
-    microTag: 'UI • SSR • Liquid',
+    microTag: 'UI • React • Liquid',
     summary:
       'Translating product workflows into responsive web applications and tailored e-commerce storefronts.',
     skills: [
-      { name: 'React.js & Next.js', role: 'Component UI, SSR & App Router' },
-      { name: 'JavaScript (ES6+)', role: 'Async fetch, state & DOM UX' },
+      { name: 'React.js', role: 'Component UI, Hooks & State' },
+      { name: 'JavaScript (ES6+)', role: 'Async fetch, jQuery & DOM UX' },
       { name: 'Shopify & Liquid', role: 'Custom themes, catalogs & Ajax cart' },
       { name: 'HTML5, CSS3 & Bootstrap', role: 'Responsive & accessible interfaces' },
     ],
@@ -924,12 +924,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     summary:
       'Architecting scalable web applications, REST APIs, automated n8n workflows, and bespoke Shopify/WordPress storefronts.',
     responsibilities: [
-      'Architect and deploy scalable web apps and REST APIs using Laravel, Node.js, and Next.js.',
+      'Architect and deploy scalable web apps and REST APIs using Laravel, Node.js, and React.',
       'Engineered automated workflows with n8n and integrated AI APIs for intelligent data processing.',
       'Developed bespoke Shopify and WordPress storefronts with custom Liquid/PHP and Payment Gateways.',
       'Optimized MySQL & MongoDB operations and managed deployments on Nginx, Apache, and cPanel/hPanel.',
     ],
-    technologies: ['Laravel', 'Node.js', 'Next.js', 'n8n', 'Shopify', 'WordPress', 'MySQL', 'MongoDB'],
+    technologies: ['Laravel', 'Node.js', 'React.js', 'n8n', 'Shopify', 'WordPress', 'MySQL', 'MongoDB'],
   },
   {
     id: 'softnoesis',

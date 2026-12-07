@@ -101,8 +101,8 @@ export const ENT_EXPERTISE: EnterpriseExpertiseCategory[] = [
     title: 'Frontend',
     domain: 'Responsive Web Applications & UI',
     description:
-      'Delivering clean, cross-device user interfaces using modern JavaScript, component frameworks, and SSR.',
-    technologies: ['JavaScript', 'React.js', 'Next.js', 'HTML', 'CSS', 'Bootstrap'],
+      'Delivering clean, cross-device user interfaces using modern JavaScript, component frameworks, and responsive styling.',
+    technologies: ['JavaScript', 'React.js', 'jQuery', 'HTML', 'CSS', 'Bootstrap'],
   },
   {
     id: 'database',
@@ -727,12 +727,12 @@ export const ENT_EXPERIENCE: CorporateTimelineItem[] = [
     summary:
       'Architecting full-stack web applications, REST APIs, n8n workflow automations, and custom Shopify/WordPress e-commerce platforms.',
     responsibilities: [
-      'Architect and deploy scalable web apps and REST APIs utilizing Laravel, Node.js, and Next.js.',
+      'Architect and deploy scalable web apps and REST APIs utilizing Laravel, Node.js, and React.',
       'Engineered automated workflows with n8n and integrated AI APIs for intelligent data processing.',
       'Developed bespoke Shopify and WordPress storefronts with custom Liquid/PHP and Payment Gateways.',
       'Optimized MySQL & MongoDB operations and managed deployments on Nginx, Apache, and cPanel/hPanel.',
     ],
-    technologies: ['Laravel', 'Node.js', 'Next.js', 'n8n', 'Shopify', 'WordPress', 'MySQL', 'MongoDB'],
+    technologies: ['Laravel', 'Node.js', 'React.js', 'n8n', 'Shopify', 'WordPress', 'MySQL', 'MongoDB'],
   },
   {
     id: 'softnoesis',
