@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg-primary: #09090c;
+  --bg-surface: #111116;
+  --bg-elevated: #17171f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent: #ff0f55;
+  --accent-glow: rgba(255, 15, 85, 0.35);
+  --text-primary: #f5f5f7;
+  --text-muted: #9b9ba8;
+}
+
+html[data-theme="light"] {
+  --bg-primary: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef0f6;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --accent: #ff0f55;
+  --accent-glow: rgba(255, 15, 85, 0.25);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  scrollbar-color: rgba(255, 15, 85, 0.55) #f6f7fb;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-accent: var(--accent);
+  --font-display: var(--font-rajdhani);
+  --font-sans: var(--font-plus-jakarta);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 15, 85, 0.45) #09090c;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #ff0f55;
+  color: #ffffff;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 15, 85, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff0f55;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-rajdhani), system-ui, sans-serif;
+}
+
+/* Subtle diagonal atmospheric line pattern */
+.bg-diagonal-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 36px
+  );
+}
+
+/* Outlined stroke-only display text */
+.text-stroke-subtle {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.075);
+}
+
+/* Shared interactive card hover lift, crimson border glow & gradient sheen */
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.portfolio-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 15, 85, 0.08) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 15, 85, 0.55);
+  box-shadow: 0 14px 36px -10px rgba(255, 15, 85, 0.25);
+}
+
+.portfolio-card:hover::after {
+  transform: translateX(110%);
+}
+
+/* Twinkling star dots */
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2);
+  }
+}
+
+.star-dot {
+  animation: twinkle-star 5.5s ease-in-out infinite;
+}
+
+/* Floating glass tech chips */
+@keyframes float-chip {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-chip {
+  animation: float-chip 5s ease-in-out infinite;
+}
+
+/* Concentric orbital rings for About graphic */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 32s linear infinite;
+}
+
+/* Skills infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Visible focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .star-dot {
+    animation: none !important;
+    opacity: 0.35;
+  }
+
+  .float-chip,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .portfolio-card {
+    transition: border-color 0.2s ease !important;
+  }
+
+  .portfolio-card:hover {
+    transform: none !important;
+  }
+
+  .portfolio-card::after {
+    display: none !important;
+  }
+}
+
+/* Light theme surface & text adaptation */
+html[data-theme="light"] .bg-diagonal-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 23, 42, 0.03) 0px,
+    rgba(15, 23, 42, 0.03) 1px,
+    transparent 1px,
+    transparent 36px
+  );
+}
+
+html[data-theme="light"] .text-stroke-subtle {
+  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .star-dot {
+  background-color: rgba(255, 15, 85, 0.35);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f6f7fb;
+}
+
+html[data-theme="light"] .bg-\[\#09090c\],
+html[data-theme="light"] .bg-\[\#09090c\]\/90 {
+  background-color: #f6f7fb;
+}
+
+html[data-theme="light"] .bg-\[\#0d0d12\],
+html[data-theme="light"] .bg-\[\#0d0d12\]\/95,
+html[data-theme="light"] .bg-\[\#0d0d13\],
+html[data-theme="light"] .bg-\[\#0d0d13\]\/80 {
+  background-color: #eef0f6;
+}
+
+html[data-theme="light"] .bg-\[\#0c0c10\]\/90,
+html[data-theme="light"] .bg-\[\#101016\]\/80,
+html[data-theme="light"] .bg-\[\#111116\],
+html[data-theme="light"] .bg-\[\#111116\]\/90,
+html[data-theme="light"] .bg-\[\#111116\]\/95,
+html[data-theme="light"] .bg-\[\#121218\] {
+  background-color: #ffffff;
+}
+
+html[data-theme="light"] .bg-\[\#14141b\],
+html[data-theme="light"] .bg-\[\#14141b\]\/80,
+html[data-theme="light"] .bg-\[\#14141b\]\/95,
+html[data-theme="light"] .bg-\[\#14141c\],
+html[data-theme="light"] .bg-\[\#16161f\],
+html[data-theme="light"] .bg-\[\#171722\]\/85,
+html[data-theme="light"] .bg-\[\#181822\] {
+  background-color: #f1f3f8;
+}
+
+html[data-theme="light"] .text-white {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .bg-\[\#ff0f55\],
+html[data-theme="light"] .bg-\[\#ff0f55\].text-white,
+html[data-theme="light"] .bg-\[\#ff0f55\] .text-white,
+html[data-theme="light"] .hover\:bg-\[\#ff0f55\]:hover,
+html[data-theme="light"] .hover\:bg-\[\#e60b4c\]:hover {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .text-\[\#d4d4de\],
+html[data-theme="light"] .text-\[\#e4e4ee\] {
+  color: #334155;
+}
+
+html[data-theme="light"] .text-\[\#9b9ba8\],
+html[data-theme="light"] .text-\[\#9b9ba8\]\/70,
+html[data-theme="light"] .text-white\/70 {
+  color: #64748b;
+}
+
+html[data-theme="light"] .text-white\/30 {
+  color: rgba(15, 23, 42, 0.35);
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .border-dashed.border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+html[data-theme="light"] .bg-white\/25 {
+  background-color: rgba(15, 23, 42, 0.22);
+}
+
+/* Keep the code-editor card dark and crisp in light mode */
+html[data-theme="light"] .code-window {
+  background-color: #0f0f15;
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+html[data-theme="light"] .code-window .text-\[\#d6d6e3\],
+html[data-theme="light"] .code-window .text-\[\#e2e2ea\] {
+  color: #e2e2ea;
+}

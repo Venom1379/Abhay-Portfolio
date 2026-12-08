@@ -1005,6 +1005,15 @@
         window.print();
       });
     }
+
+    // Auto-trigger direct PDF download when opened with ?download=1
+    if (new URLSearchParams(window.location.search).get('download') === '1') {
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          downloadDirectPDF(document.querySelector('.btn-download'));
+        }, 350);
+      });
+    }
   </script>
 </body>
 </html>

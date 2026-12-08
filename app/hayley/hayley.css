@@ -1,0 +1,114 @@
+.hayley-theme {
+  --h-bg: #f6f4ef;
+  --h-surface: #ffffff;
+  --h-surface-alt: #efece4;
+  --h-text: #111111;
+  --h-muted: #6c6a63;
+  --h-gold: #b89b5e;
+  --h-gold-dark: #9a7d3f;
+  --h-terracotta: #c4644f;
+  --h-teal: #5ea892;
+  --h-teal-hover: #4d937e;
+  --h-border: rgba(17, 17, 17, 0.12);
+
+  background-color: var(--h-bg);
+  color: var(--h-text);
+  font-family: var(--font-hayley-sans), system-ui, -apple-system, sans-serif;
+}
+
+.hayley-theme ::selection {
+  background-color: var(--h-terracotta);
+  color: #ffffff;
+}
+
+.hayley-display {
+  font-family: var(--font-hayley-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Subtle editorial paper grain on terracotta Projects section */
+.hayley-terracotta-bg {
+  background-color: #bd6654;
+  background-image: radial-gradient(
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.hayley-text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(17, 17, 17, 0.22);
+}
+
+.hayley-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.hayley-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--h-gold);
+  box-shadow: 0 18px 40px -16px rgba(17, 17, 17, 0.14);
+}
+
+.hayley-pill-btn {
+  transition: transform 0.22s ease, background-color 0.22s ease,
+    border-color 0.22s ease, color 0.22s ease;
+}
+
+.hayley-pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes hayley-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hayley-marquee-track {
+  animation: hayley-marquee 30s linear infinite;
+}
+
+.hayley-marquee-wrapper:hover .hayley-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hayley-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hayley-float {
+  animation: hayley-float 5.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hayley-marquee-track,
+  .hayley-float {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hayley-card,
+  .hayley-pill-btn {
+    transition: border-color 0.2s ease, background-color 0.2s ease !important;
+  }
+
+  .hayley-card:hover,
+  .hayley-pill-btn:hover {
+    transform: none !important;
+  }
+}
