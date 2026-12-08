@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Rajdhani, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/content";
+import ThemeProvider from "@/components/ThemeProvider";
 
 const rajdhani = Rajdhani({
   subsets: ["latin"],
@@ -17,7 +18,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://abhaypatel.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://abhay-portfolio-bw1f6.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -62,19 +63,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
       suppressHydrationWarning
       className={`${rajdhani.variable} ${plusJakarta.variable} antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('abhay-portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
-          }}
-        />
-      </head>
       <body className="min-h-screen bg-[#09090c] text-[#f5f5f7] selection:bg-[#ff0f55] selection:text-white">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
